@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= reportTitle %> - We Trek India Admin</title>
+    <link rel="stylesheet" href="/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <div class="nav-brand">We Trek Admin</div>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="/admin/dashboard" class="nav-link">Home</a></li>
+                <li><a href="/admin/dashboard#packages" class="nav-link">Trekking</a></li>
+                <li><a href="/admin/dashboard#packages" class="nav-link">Biking</a></li>
+                <li><a href="/admin/dashboard#packages" class="nav-link">Tourism</a></li>
+                <li><a href="/admin/dashboard#bookings" class="nav-link">Booking</a></li>
+                <li><a href="/admin/dashboard#users" class="nav-link">Users</a></li>
+                <li><a href="/admin/dashboard#membership-users" class="nav-link">Membership</a></li>
+                <li><a href="/admin/reports" class="nav-link active">Reports</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="/admin/logout" class="logout-btn" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Tourism Report Section -->
+            <section id="tourism-report" class="section-content active">
+                <header class="section-header">
+                    <h1><%= reportTitle %></h1>
+                    <button class="btn-primary" onclick="window.location.href='/admin/reports'">Back to Reports</button>
+                </header>
+
+                <div class="stats-grid">
+                    <% (packages || []).forEach(pkg => { %>
+                        <div class="stat-card">
+                            <div class="stat-info">
+                                <h3><%= pkg.title %></h3>
+                                <p>₹<%= pkg.price.toLocaleString() %></p>
+                                <small><%= pkg.location %> • <%= pkg.duration %></small>
+                                <button class="btn-secondary" onclick="window.location.href='/admin/reports/tourism/<%= pkg.id %>'">View Reports</button>
+                            </div>
+                            <div class="stat-icon"><i class="fas fa-map"></i></div>
+                        </div>
+                    <% }) %>
+                </div>
+
+                <% if ((packages || []).length === 0) { %>
+                    <div style="text-align: center; padding: 50px;">
+                        <h3>No Tourism Packages Found</h3>
+                        <p>Add tourism packages from the dashboard to see them here.</p>
+                    </div>
+                <% } %>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        function toggleMobileMenu() {
+            document.getElementById('nav-menu').classList.toggle('active');
+        }
+    </script>
+</body>
+
+</html>

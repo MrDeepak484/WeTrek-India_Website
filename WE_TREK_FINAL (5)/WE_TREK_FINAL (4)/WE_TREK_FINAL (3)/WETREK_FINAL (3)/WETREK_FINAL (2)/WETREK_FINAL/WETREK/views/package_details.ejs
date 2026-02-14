@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+        <%= package.title %> - Details | We Trek India
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/style.css" />
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-light: #eff6ff;
+            --secondary-color: #f59e0b;
+            --secondary-light: #fff7ed;
+            --text-dark: #1e293b;
+            --text-gray: #64748b;
+            --bg-body: #f1f5f9;
+            --card-bg: #ffffff;
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --radius-lg: 16px;
+            --radius-md: 12px;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Header Section */
+        .page-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-gray);
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            transition: color 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .back-link:hover {
+            color: var(--primary-color);
+        }
+
+        .back-link svg {
+            margin-right: 0.5rem;
+            width: 20px;
+            height: 20px;
+        }
+
+        h1.title {
+            font-size: 2.75rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 0;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-icon-wrapper {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background-color: var(--secondary-light);
+            color: var(--secondary-color);
+            border-radius: var(--radius-md);
+            margin-right: 1rem;
+        }
+
+        .section-icon-wrapper svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin: 0;
+        }
+
+        /* Basic Info Grid */
+        .basic-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            padding: 1.25rem;
+            background: #f8fafc;
+            border-radius: var(--radius-md);
+            border: 1px solid #f1f5f9;
+            transition: all 0.2s ease;
+        }
+
+        .info-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+            border-color: #e2e8f0;
+        }
+
+        .info-icon-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            background-color: var(--primary-light);
+            color: var(--primary-color);
+            border-radius: 50%;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .info-icon-wrapper svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .info-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            line-height: 1.3;
+        }
+
+        .price-value {
+            color: var(--primary-color);
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        /* Content Typography */
+        .content-text {
+            color: #475569;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        /* Lists */
+        .custom-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .custom-list li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 0.75rem;
+            color: #475569;
+            font-size: 1.05rem;
+        }
+
+        .custom-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.6rem;
+            width: 8px;
+            height: 8px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+        }
+
+        /* Inclusions Specific */
+        .inclusions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .inclusion-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: var(--radius-md);
+            border: 1px solid #f1f5f9;
+        }
+
+        .inclusion-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: #ecfdf5;
+            color: #059669;
+            border-radius: 50%;
+            margin-right: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        /* Itinerary Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 2px solid #e2e8f0;
+            margin-left: 1rem;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: -2.6rem;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border: 4px solid var(--primary-color);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-day {
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            display: block;
+            font-size: 1.1rem;
+        }
+
+        /* Contact & Action */
+        .action-card {
+            text-align: center;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #e2e8f0;
+        }
+
+        .contact-details {
+            margin-bottom: 2.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-pill {
+            background: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 100px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #e2e8f0;
+            font-weight: 500;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-book {
+            background: linear-gradient(135deg, var(--secondary-color), #ea580c);
+            color: white;
+            border: none;
+            padding: 1.25rem 3rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            border-radius: 100px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px -5px rgba(234, 88, 12, 0.4);
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 350px;
+            letter-spacing: 0.02em;
+        }
+
+        .btn-book:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 25px -5px rgba(234, 88, 12, 0.5);
+        }
+
+        .btn-login-book {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            padding: 1.25rem 3rem;
+            border-radius: 100px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-login-book:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 480px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            font-size: 1.75rem;
+            cursor: pointer;
+            color: #94a3b8;
+            transition: color 0.2s;
+            line-height: 1;
+        }
+
+        .close-modal:hover {
+            color: var(--text-dark);
+        }
+
+        .modal-actions {
+            margin-top: 2.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .btn-proceed {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0.875rem 2.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1rem;
+        }
+
+        .btn-proceed:hover {
+            background-color: #d97706;
+            transform: translateY(-1px);
+        }
+
+        .btn-cancel {
+            background: transparent;
+            border: 1px solid #cbd5e1;
+            color: var(--text-dark);
+            padding: 0.875rem 2.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1rem;
+        }
+
+        .btn-cancel:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+        }
+
+        @media (max-width: 640px) {
+            .title {
+                font-size: 2rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+                margin: 1.5rem auto;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            .basic-info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="page-header">
+            <a href="/" class="back-link">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                Back to Packages
+            </a>
+            <h1 class="title">
+                <%= package.title %>
+            </h1>
+        </div>
+
+        <!-- Basic Info Card -->
+        <div class="card">
+            <div class="basic-info-grid">
+                <!-- Location -->
+                <div class="info-item">
+                    <div class="info-icon-wrapper">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <span class="info-label">Location</span>
+                        <span class="info-value">
+                            <%= package.location %>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Duration -->
+                <div class="info-item">
+                    <div class="info-icon-wrapper">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <span class="info-label">Duration</span>
+                        <span class="info-value">
+                            <%= package.duration %> / <%= package.nights %> Nights
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Difficulty -->
+                <div class="info-item">
+                    <div class="info-icon-wrapper">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <span class="info-label">Difficulty</span>
+                        <span class="info-value">
+                            <%= package.difficulty %>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Price -->
+                <div class="info-item">
+                    <div class="info-icon-wrapper">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <span class="info-label">Price</span>
+                        <span class="info-value price-value">₹<%= package.price %></span>
+                    </div>
+                </div>
+
+                <% if(package.ride_level){ %>
+                    <!-- Ride Level -->
+                    <div class="info-item">
+                        <div class="info-icon-wrapper">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <div class="info-content">
+                            <span class="info-label">Ride Level</span>
+                            <span class="info-value">
+                                <%= package.ride_level %>
+                            </span>
+                        </div>
+                    </div>
+                    <% } %>
+
+                        <% if(package.suitable_for){ %>
+                            <!-- Suitable For -->
+                            <div class="info-item">
+                                <div class="info-icon-wrapper">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                                    </svg>
+                                </div>
+                                <div class="info-content">
+                                    <span class="info-label">Suitable For</span>
+                                    <span class="info-value">
+                                        <%= package.suitable_for %>
+                                    </span>
+                                </div>
+                            </div>
+                            <% } %>
+            </div>
+        </div>
+
+        <!-- Reporting Dates -->
+        <% if((package.start_date && package.end_date) || (package.reporting_dates && package.reporting_dates.length>
+            0)){ %>
+            <div class="card">
+                <div class="section-header">
+                    <div class="section-icon-wrapper">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <h2 class="section-title">Reporting Dates</h2>
+                </div>
+                <ul class="custom-list">
+                    <% if(package.start_date && package.end_date) { %>
+                        <li>
+                            <%= new Date(package.start_date).toLocaleDateString() %> - <%= new
+                                    Date(package.end_date).toLocaleDateString() %>
+                        </li>
+                        <% } %>
+                            <% if(package.reporting_dates && package.reporting_dates.length> 0) { %>
+                                <% package.reporting_dates.forEach(function(date) { %>
+                                    <li>
+                                        <%= date %>
+                                    </li>
+                                    <% }); %>
+                                        <% } %>
+                </ul>
+            </div>
+            <% } %>
+
+                <!-- Trip Overview -->
+                <% if(package.description){ %>
+                    <div class="card">
+                        <div class="section-header">
+                            <div class="section-icon-wrapper">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                </svg>
+                            </div>
+                            <h2 class="section-title">Trip Overview</h2>
+                        </div>
+                        <p class="content-text" style="white-space: pre-line;">
+                            <%= package.description.trim() %>
+                        </p>
+                    </div>
+                    <% } %>
+
+                        <!-- Inclusions -->
+                        <% if(package.inclusions){ %>
+                            <div class="card">
+                                <div class="section-header">
+                                    <div class="section-icon-wrapper">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M5 13l4 4L19 7" />
+                                        </svg>
+                                    </div>
+                                    <h2 class="section-title">Inclusions</h2>
+                                </div>
+                                <div class="inclusions-grid">
+                                    <% if(package.inclusions.stay){ %>
+                                        <div class="inclusion-item">
+                                            <span class="inclusion-icon">🏠</span>
+                                            <span>
+                                                <%= package.inclusions.stay %>
+                                            </span>
+                                        </div>
+                                        <% } %>
+                                            <% if(package.inclusions.food){ %>
+                                                <div class="inclusion-item">
+                                                    <span class="inclusion-icon">🍽️</span>
+                                                    <span>
+                                                        <%= package.inclusions.food %>
+                                                    </span>
+                                                </div>
+                                                <% } %>
+                                                    <% if(package.inclusions.riding_experience){ %>
+                                                        <div class="inclusion-item">
+                                                            <span class="inclusion-icon">🏍️</span>
+                                                            <span>
+                                                                <%= package.inclusions.riding_experience %>
+                                                            </span>
+                                                        </div>
+                                                        <% } %>
+                                                            <% if(package.inclusions.fuel){ %>
+                                                                <div class="inclusion-item">
+                                                                    <span class="inclusion-icon">⛽</span>
+                                                                    <span>
+                                                                        <%= package.inclusions.fuel %>
+                                                                    </span>
+                                                                </div>
+                                                                <% } %>
+                                                                    <% if(package.inclusions.guide_support){ %>
+                                                                        <div class="inclusion-item">
+                                                                            <span class="inclusion-icon">👨‍🏫</span>
+                                                                            <span>
+                                                                                <%= package.inclusions.guide_support %>
+                                                                            </span>
+                                                                        </div>
+                                                                        <% } %>
+                                </div>
+                            </div>
+                            <% } %>
+
+                                <!-- Itinerary -->
+                                <% if(package.itinerary && package.itinerary.length> 0){ %>
+                                    <div class="card">
+                                        <div class="section-header">
+                                            <div class="section-icon-wrapper">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                    stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        stroke-width="2"
+                                                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                                                </svg>
+                                            </div>
+                                            <h2 class="section-title">Itinerary – Summary (<%= package.itinerary.length
+                                                    %> Days)</h2>
+                                        </div>
+                                        <div class="timeline">
+                                            <% package.itinerary.forEach(function(day, index) { %>
+                                                <div class="timeline-item">
+                                                    <div class="timeline-marker"></div>
+                                                    <span class="timeline-day">Day <%= index + 1 %></span>
+                                                    <span class="content-text">
+                                                        <%= day %>
+                                                    </span>
+                                                </div>
+                                                <% }); %>
+                                        </div>
+                                    </div>
+                                    <% } %>
+
+                                        <!-- Who Can Join -->
+                                        <% if(package.who_can_join && package.who_can_join.length> 0){ %>
+                                            <div class="card">
+                                                <div class="section-header">
+                                                    <div class="section-icon-wrapper">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                            viewBox="0 0 24 24" stroke="currentColor">
+                                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                                stroke-width="2"
+                                                                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                                                        </svg>
+                                                    </div>
+                                                    <h2 class="section-title">Who Can Join?</h2>
+                                                </div>
+                                                <ul class="custom-list">
+                                                    <% package.who_can_join.forEach(function(item) { %>
+                                                        <li>
+                                                            <%= item %>
+                                                        </li>
+                                                        <% }); %>
+                                                </ul>
+                                            </div>
+                                            <% } %>
+
+                                                <!-- Contact & Action -->
+                                                <div class="card action-card">
+                                                    <h2 class="section-title"
+                                                        style="justify-content: center; margin-bottom: 1.5rem;">Ready
+                                                        for Adventure?</h2>
+
+                                                    <div class="contact-details">
+                                                        <div class="contact-pill">
+                                                            <span>📱</span> +91 95669 85698
+                                                        </div>
+                                                        <div class="contact-pill">
+                                                            <span>📧</span> wetrekindia@gmail.com
+                                                        </div>
+                                                    </div>
+
+                                                    <div>
+                                                        <% if(user) { %>
+                                                            <a href="/payment/dummy-razorpay.html?amount=<%= package.price %>&plan=<%= encodeURIComponent(package.title) %>&packageId=<%= package.id %>" 
+                                                               class="btn-book" 
+                                                               style="text-decoration: none; display: inline-block; text-align: center;">Book Now</a>
+                                                            <% } else { %>
+                                                                <a href="/login/user" class="btn-login-book">Login to
+                                                                    Book</a>
+                                                                <% } %>
+                                                    </div>
+                                                </div>
+    </div>
+
+    <!-- Booking Confirmation Modal -->
+    <div id="bookingModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h3 style="margin-top: 0; color: #1e293b; font-size: 1.75rem; margin-bottom: 0.5rem;">Confirm Booking</h3>
+            <p style="color: #64748b; margin-bottom: 2rem;">Proceed with payment to complete your booking?</p>
+            <div class="modal-actions">
+                <button onclick="submitBooking()" class="btn-proceed">Proceed</button>
+                <button onclick="closeModal()" class="btn-cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeSuccessModal()">&times;</span>
+            <div style="color: #10b981; font-size: 4.5rem; margin-bottom: 0.5rem; line-height: 1;">✓</div>
+            <h3 style="margin-top: 0; color: #1e293b; font-size: 1.75rem; margin-bottom: 0.5rem;">Booking Confirmed!
+            </h3>
+            <p id="successMessage" style="color: #64748b; margin: 0.5rem 0;"></p>
+            <div id="qrCodeContainer"
+                style="margin: 2rem 0; border: 2px dashed #e2e8f0; padding: 20px; display: inline-block; border-radius: 16px; background: #f8fafc;">
+                <img id="successQrCode" src="" alt="QR Code" style="max-width: 100%; height: auto; display: block;">
+            </div>
+            <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0;">Show this QR code at the venue</p>
+            <div class="modal-actions">
+                <button onclick="closeSuccessModal()" class="btn-proceed">OK, Got it!</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal() {
+            document.getElementById('bookingModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('bookingModal').style.display = 'none';
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+
+        function submitBooking() {
+            const form = document.getElementById('bookingForm');
+            const actionUrl = form.action;
+
+            const proceedBtn = document.querySelector('.btn-proceed');
+            const originalText = proceedBtn.innerText;
+            proceedBtn.innerText = 'Processing...';
+            proceedBtn.disabled = true;
+
+            fetch(actionUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        closeModal();
+                        document.getElementById('successMessage').innerText = data.message;
+                        document.getElementById('successQrCode').src = data.qrCodeUrl;
+                        document.getElementById('successModal').style.display = 'flex';
+                    } else {
+                        alert('Booking Failed: ' + (data.message || 'Unknown error'));
+                        closeModal();
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('An error occurred while processing your request.');
+                    closeModal();
+                })
+                .finally(() => {
+                    proceedBtn.innerText = originalText;
+                    proceedBtn.disabled = false;
+                });
+        }
+
+        window.onclick = function (event) {
+            var bookingModal = document.getElementById('bookingModal');
+            var successModal = document.getElementById('successModal');
+            if (event.target == bookingModal) {
+                closeModal();
+            }
+            if (event.target == successModal) {
+                closeSuccessModal();
+            }
+        }
+    </script>
+</body>
+
+</html>

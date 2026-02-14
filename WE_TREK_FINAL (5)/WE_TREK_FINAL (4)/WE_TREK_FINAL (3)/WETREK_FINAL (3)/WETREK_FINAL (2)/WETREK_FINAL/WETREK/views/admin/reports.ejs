@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - We Trek India Admin</title>
+    <link rel="stylesheet" href="/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <div class="nav-brand">We Trek Admin</div>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="/admin/dashboard" class="nav-link">Home</a></li>
+                <li><a href="/admin/dashboard#packages" class="nav-link">Trekking</a></li>
+                <li><a href="/admin/dashboard#packages" class="nav-link">Biking</a></li>
+                <li><a href="/admin/dashboard#packages" class="nav-link">Tourism</a></li>
+                <li><a href="/admin/dashboard#bookings" class="nav-link">Booking</a></li>
+                <li><a href="/admin/dashboard#users" class="nav-link">Users</a></li>
+                <li><a href="/admin/dashboard#membership-users" class="nav-link">Membership</a></li>
+                <li><a href="/admin/reports" class="nav-link active">Reports</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="/admin/logout" class="logout-btn" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Reports Section -->
+            <section id="reports" class="section-content active">
+                <header class="section-header">
+                    <h1>Reports</h1>
+                    <button class="btn-primary" onclick="window.location.href='/admin/dashboard'">Back to Dashboard</button>
+                </header>
+
+                <div class="stats-grid">
+                    <div class="stat-card" onclick="window.location.href='/admin/reports/trekking'">
+                        <div class="stat-info">
+                            <h3>Trekking Reports</h3>
+                            <p>View Details</p>
+                        </div>
+                        <div class="stat-icon"><i class="fas fa-mountain"></i></div>
+                    </div>
+                    <div class="stat-card" onclick="window.location.href='/admin/reports/biking'">
+                        <div class="stat-info">
+                            <h3>Biking Reports</h3>
+                            <p>View Details</p>
+                        </div>
+                        <div class="stat-icon"><i class="fas fa-bicycle"></i></div>
+                    </div>
+                    <div class="stat-card" onclick="window.location.href='/admin/reports/tourism'">
+                        <div class="stat-info">
+                            <h3>Tourism Reports</h3>
+                            <p>View Details</p>
+                        </div>
+                        <div class="stat-icon"><i class="fas fa-map"></i></div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // Navigation Logic
+        function showSection(sectionId, event, categoryFilter = null) {
+            if (event) event.preventDefault();
+
+            // Hide all sections
+            document.querySelectorAll('.section-content').forEach(sec => {
+                sec.classList.remove('active');
+            });
+
+            // Show target section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Update Nav Active State
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            if (event) {
+                event.currentTarget.classList.add('active');
+            }
+
+            // Handle Category Filtering for Packages
+            if (sectionId === 'packages') {
+                const title = document.getElementById('packages-title');
+                const rows = document.querySelectorAll('.package-row');
+                const select = document.getElementById('package-category-select');
+
+                if (categoryFilter) {
+                    title.textContent = `${categoryFilter} Packages`;
+                    rows.forEach(row => {
+                        if (row.getAttribute('data-category') === categoryFilter) {
+                            row.style.display = '';
+                        } else {
+                            row.style.display = 'none';
+                        }
+                    });
+                    if (select) select.value = categoryFilter;
+                } else {
+                    title.textContent = 'All Packages';
+                    rows.forEach(row => row.style.display = '');
+                }
+            }
+
+            // Close mobile menu if open
+            document.getElementById('nav-menu').classList.remove('active');
+        }
+
+        function toggleAddForm() {
+            const form = document.getElementById('add-package-form');
+            form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('nav-menu').classList.toggle('active');
+        }
+    </script>
+</body>
+
+</html>

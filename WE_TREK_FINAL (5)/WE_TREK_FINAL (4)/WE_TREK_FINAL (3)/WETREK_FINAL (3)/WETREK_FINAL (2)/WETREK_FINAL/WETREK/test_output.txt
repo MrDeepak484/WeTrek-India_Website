@@ -1,0 +1,12 @@
+SUCCESS: userId and packageId are saved.
+{
+  "id": 6,
+  "status": "Confirmed",
+  "booking_date": "2025-11-23T16:41:32.845Z",
+  "package_title": "Ladakh",
+  "package_price": 7000,
+  "userId": "8f98e66c-2c23-469c-b8dd-3684e2643317",
+  "packageId": 1,
+  "createdAt": "2025-11-23T16:41:32.846Z",
+  "updatedAt": "2025-11-23T16:41:32.846Z"
+}

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= package.title %> – Booking Reports - We Trek India Admin</title>
+    <link rel="stylesheet" href="/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <div class="nav-brand">We Trek Admin</div>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="/admin/dashboard" class="nav-link">Home</a></li>
+                <li><a href="/admin/dashboard#packages" class="nav-link">Trekking</a></li>
+                <li><a href="/admin/dashboard#packages" class="nav-link">Biking</a></li>
+                <li><a href="/admin/dashboard#packages" class="nav-link">Tourism</a></li>
+                <li><a href="/admin/dashboard#bookings" class="nav-link">Booking</a></li>
+                <li><a href="/admin/dashboard#users" class="nav-link">Users</a></li>
+                <li><a href="/admin/dashboard#membership-users" class="nav-link">Membership</a></li>
+                <li><a href="/admin/reports" class="nav-link active">Reports</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="/admin/logout" class="logout-btn" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Package Bookings Section -->
+            <section id="package-bookings" class="section-content active">
+                <header class="section-header">
+                    <h1><%= package.title %> – Booking Reports</h1>
+                    <button class="btn-primary" onclick="window.location.href='/admin/reports/<%= category %>'">Back to Packages</button>
+                </header>
+
+                <!-- Package Details -->
+                <div class="package-details-card">
+                    <div class="package-header">
+                        <h2><%= package.title %></h2>
+                        <div class="package-meta">
+                            <span class="category-badge"><%= package.category %></span>
+                            <span class="difficulty-badge"><%= package.difficulty %></span>
+                        </div>
+                    </div>
+                    <div class="package-info">
+                        <div class="info-row">
+                            <div class="info-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span><%= package.location %></span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span><%= package.duration %></span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-moon"></i>
+                                <span><%= package.nights %> Nights</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-rupee-sign"></i>
+                                <span><%= package.price.toLocaleString() %></span>
+                            </div>
+                        </div>
+                        <div class="package-description">
+                            <h3>Description</h3>
+                            <p><%= package.description %></p>
+                        </div>
+                        <% if (package.inclusions) { %>
+                            <div class="package-inclusions">
+                                <h3>Inclusions</h3>
+                                <ul>
+                                    <% if (package.inclusions.stay) { %>
+                                        <li><i class="fas fa-check"></i> Stay: <%= package.inclusions.stay %></li>
+                                    <% } %>
+                                    <% if (package.inclusions.food) { %>
+                                        <li><i class="fas fa-check"></i> Food: <%= package.inclusions.food %></li>
+                                    <% } %>
+                                    <% if (package.inclusions.riding_experience) { %>
+                                        <li><i class="fas fa-check"></i> Riding Experience: <%= package.inclusions.riding_experience %></li>
+                                    <% } %>
+                                    <% if (package.inclusions.fuel) { %>
+                                        <li><i class="fas fa-check"></i> Fuel: <%= package.inclusions.fuel %></li>
+                                    <% } %>
+                                    <% if (package.inclusions.guide_support) { %>
+                                        <li><i class="fas fa-check"></i> Guide Support: <%= package.inclusions.guide_support %></li>
+                                    <% } %>
+                                </ul>
+                            </div>
+                        <% } %>
+                    </div>
+                </div>
+
+                <!-- User Reports -->
+                <div class="reports-section">
+                    <h2>User Reports (<%= bookings.length %>)</h2>
+                    <div class="reports-container">
+                        <% bookings.forEach(booking => { %>
+                            <div class="report-card-horizontal">
+                                <div class="report-info">
+                                    <h3><%= booking.User.name %> Report</h3>
+                                </div>
+                                <div class="report-actions">
+                                    <a href="/admin/reports/<%= category %>/<%= package.id %>/<%= booking.id %>/view" class="btn-icon" title="View Report">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="/admin/reports/<%= category %>/<%= package.id %>/<%= booking.id %>/download" class="btn-icon" title="Download Report">
+                                        <i class="fas fa-download"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        <% }) %>
+                    </div>
+
+                    <% if (bookings.length === 0) { %>
+                        <div style="text-align: center; padding: 50px;">
+                            <h3>No Bookings Found</h3>
+                            <p>No users have booked this package yet.</p>
+                        </div>
+                    <% } %>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        function toggleMobileMenu() {
+            document.getElementById('nav-menu').classList.toggle('active');
+        }
+    </script>
+</body>
+
+</html>

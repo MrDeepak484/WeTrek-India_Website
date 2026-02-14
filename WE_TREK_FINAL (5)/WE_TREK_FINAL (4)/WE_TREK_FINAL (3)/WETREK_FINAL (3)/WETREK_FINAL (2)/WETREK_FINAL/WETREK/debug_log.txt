@@ -1,0 +1,370 @@
+
+[2025-11-28T18:30:24.132Z] Edit Package Request Body: {
+  "title": "Munnar Tea Valley Biking Trail",
+  "category": "Biking",
+  "price": "4000",
+  "suitable_for": "Age 22 - 30",
+  "start_date": "2025-11-27",
+  "end_date": "2025-11-29",
+  "nights": "2",
+  "duration": "3 Days",
+  "difficulty": "Moderate",
+  "location": "Kerala",
+  "inclusions_stay": "Test Stay",
+  "inclusions_food": "Test Food",
+  "inclusions_riding_experience": "Test Ride",
+  "inclusions_fuel": "",
+  "inclusions_guide_support": "Test Guide",
+  "image_url": "/uploads/1764352110846.png",
+  "description": "The Munnar Nature Biking Trail offers one of the most refreshing cycling experiences in South India. The route passes through endless green tea plantations, misty hills, winding roads, and calm mountain villages.\r\n\r\nAs you ride through the cool Munnar breeze, you’ll see tea gardens stretching till the horizon, small waterfalls by the roadside, and panoramic hilltop viewpoints. The trail is smooth and beginner-friendly, making it perfect even for first-time bikers.\r\n\r\nRiders can stop at tea factories, interact with tea workers, enjoy fresh Kerala snacks, and click stunning photos with mountain backdrops. This biking trail is ideal for travelers seeking a peaceful, scenic, and rejuvenating South Indian adventure."
+}
+
+[2025-11-28T18:31:15.083Z] Edit Package Request Body: {
+  "title": "Munnar Tea Valley Biking Trail",
+  "category": "Biking",
+  "price": "4000",
+  "suitable_for": "Age 22 - 30",
+  "start_date": "2025-11-27",
+  "end_date": "2025-11-29",
+  "nights": "2",
+  "duration": "3 Days",
+  "difficulty": "Moderate",
+  "location": "Kerala",
+  "inclusions_stay": "Stay",
+  "inclusions_food": "Food",
+  "inclusions_riding_experience": "Ride",
+  "inclusions_fuel": "Fuel",
+  "inclusions_guide_support": "Guide",
+  "image_url": "/uploads/1764352110846.png",
+  "description": "The Munnar Nature Biking Trail offers one of the most refreshing cycling experiences in South India. The route passes through endless green tea plantations, misty hills, winding roads, and calm mountain villages.\r\n\r\nAs you ride through the cool Munnar breeze, you’ll see tea gardens stretching till the horizon, small waterfalls by the roadside, and panoramic hilltop viewpoints. The trail is smooth and beginner-friendly, making it perfect even for first-time bikers.\r\n\r\nRiders can stop at tea factories, interact with tea workers, enjoy fresh Kerala snacks, and click stunning photos with mountain backdrops. This biking trail is ideal for travelers seeking a peaceful, scenic, and rejuvenating South Indian adventure."
+}
+
+[2025-11-28T18:51:49.253Z] Edit Package Request Body: {
+  "title": "Munnar Tea Valley Biking Trail",
+  "category": "Biking",
+  "price": "4000",
+  "suitable_for": "Age 22 - 30",
+  "start_date": "2025-11-27",
+  "end_date": "2025-11-29",
+  "nights": "2",
+  "duration": "3 Days",
+  "difficulty": "Moderate",
+  "location": "Kerala",
+  "image_url": "/uploads/1764352110846.png",
+  "description": "The Munnar Nature Biking Trail offers one of the most refreshing cycling experiences in South India. The route passes through endless green tea plantations, misty hills, winding roads, and calm mountain villages.\r\n\r\nAs you ride through the cool Munnar breeze, you’ll see tea gardens stretching till the horizon, small waterfalls by the roadside, and panoramic hilltop viewpoints. The trail is smooth and beginner-friendly, making it perfect even for first-time bikers.\r\n\r\nRiders can stop at tea factories, interact with tea workers, enjoy fresh Kerala snacks, and click stunning photos with mountain backdrops. This biking trail is ideal for travelers seeking a peaceful, scenic, and rejuvenating South Indian adventure."
+}
+
+[2025-11-28T18:52:09.313Z] Edit Package Request Body: {
+  "title": "Munnar Tea Valley Biking Trail",
+  "category": "Biking",
+  "price": "4000",
+  "suitable_for": "Age 22 - 30",
+  "start_date": "2025-11-27",
+  "end_date": "2025-11-29",
+  "nights": "2",
+  "duration": "3 Days",
+  "difficulty": "Moderate",
+  "location": "Kerala",
+  "image_url": "/uploads/1764352110846.png",
+  "description": "The Munnar Nature Biking Trail offers one of the most refreshing cycling experiences in South India. The route passes through endless green tea plantations, misty hills, winding roads, and calm mountain villages.\r\n\r\nAs you ride through the cool Munnar breeze, you’ll see tea gardens stretching till the horizon, small waterfalls by the roadside, and panoramic hilltop viewpoints. The trail is smooth and beginner-friendly, making it perfect even for first-time bikers.\r\n\r\nRiders can stop at tea factories, interact with tea workers, enjoy fresh Kerala snacks, and click stunning photos with mountain backdrops. This biking trail is ideal for travelers seeking a peaceful, scenic, and rejuvenating South Indian adventure."
+}
+
+[2025-11-28T19:02:54.527Z] Edit Package Request Body: {
+  "title": "Munnar Tea Valley Biking Trail",
+  "category": "Biking",
+  "price": "4000",
+  "suitable_for": "Age 22 - 30",
+  "start_date": "2025-11-27",
+  "end_date": "2025-11-29",
+  "nights": "2",
+  "duration": "3 Days",
+  "difficulty": "Moderate",
+  "location": "Kerala",
+  "inclusions_stay": "Fuel",
+  "inclusions_food": "",
+  "inclusions_riding_experience": "",
+  "inclusions_fuel": "",
+  "inclusions_guide_support": "",
+  "image_url": "/uploads/1764352110846.png",
+  "description": "The Munnar Nature Biking Trail offers one of the most refreshing cycling experiences in South India. The route passes through endless green tea plantations, misty hills, winding roads, and calm mountain villages.\r\n\r\nAs you ride through the cool Munnar breeze, you’ll see tea gardens stretching till the horizon, small waterfalls by the roadside, and panoramic hilltop viewpoints. The trail is smooth and beginner-friendly, making it perfect even for first-time bikers.\r\n\r\nRiders can stop at tea factories, interact with tea workers, enjoy fresh Kerala snacks, and click stunning photos with mountain backdrops. This biking trail is ideal for travelers seeking a peaceful, scenic, and rejuvenating South Indian adventure."
+}
+
+[2025-11-28T19:12:34.101Z] Edit Package Request Body: {
+  "title": "Munnar Tea Valley Biking Trail",
+  "category": "Biking",
+  "price": "4000",
+  "suitable_for": "Age 22 - 30",
+  "start_date": "2025-11-27",
+  "end_date": "2025-11-29",
+  "nights": "2",
+  "duration": "3 Days",
+  "difficulty": "Moderate",
+  "location": "Kerala",
+  "inclusions_stay": "hjk",
+  "inclusions_food": "",
+  "inclusions_riding_experience": "",
+  "inclusions_fuel": "",
+  "inclusions_guide_support": "",
+  "image_url": "/uploads/1764352110846.png",
+  "description": "The Munnar Nature Biking Trail offers one of the most refreshing cycling experiences in South India. The route passes through endless green tea plantations, misty hills, winding roads, and calm mountain villages.\r\n\r\nAs you ride through the cool Munnar breeze, you’ll see tea gardens stretching till the horizon, small waterfalls by the roadside, and panoramic hilltop viewpoints. The trail is smooth and beginner-friendly, making it perfect even for first-time bikers.\r\n\r\nRiders can stop at tea factories, interact with tea workers, enjoy fresh Kerala snacks, and click stunning photos with mountain backdrops. This biking trail is ideal for travelers seeking a peaceful, scenic, and rejuvenating South Indian adventure."
+}
+
+[2025-11-28T19:12:37.672Z] Edit Package Request Body: {
+  "title": "Munnar Tea Valley Biking Trail",
+  "category": "Biking",
+  "price": "4000",
+  "suitable_for": "Age 22 - 30",
+  "start_date": "2025-11-27",
+  "end_date": "2025-11-29",
+  "nights": "2",
+  "duration": "3 Days",
+  "difficulty": "Moderate",
+  "location": "Kerala",
+  "inclusions_stay": "",
+  "inclusions_food": "",
+  "inclusions_riding_experience": "",
+  "inclusions_fuel": "",
+  "inclusions_guide_support": "",
+  "image_url": "/uploads/1764352110846.png",
+  "description": "The Munnar Nature Biking Trail offers one of the most refreshing cycling experiences in South India. The route passes through endless green tea plantations, misty hills, winding roads, and calm mountain villages.\r\n\r\nAs you ride through the cool Munnar breeze, you’ll see tea gardens stretching till the horizon, small waterfalls by the roadside, and panoramic hilltop viewpoints. The trail is smooth and beginner-friendly, making it perfect even for first-time bikers.\r\n\r\nRiders can stop at tea factories, interact with tea workers, enjoy fresh Kerala snacks, and click stunning photos with mountain backdrops. This biking trail is ideal for travelers seeking a peaceful, scenic, and rejuvenating South Indian adventure."
+}
+
+[2025-11-28T20:02:31.271Z] Edit Package Request Body: {
+  "title": "Kodaikanal Lake & Valley Tour",
+  "category": "Tourism",
+  "price": "3990",
+  "suitable_for": "",
+  "start_date": "",
+  "end_date": "",
+  "nights": "0",
+  "duration": "",
+  "difficulty": "Easy",
+  "location": "Kodaikanal, Tamil Nadu",
+  "inclusions_stay": "",
+  "inclusions_food": "",
+  "inclusions_riding_experience": "",
+  "inclusions_fuel": "",
+  "inclusions_guide_support": "",
+  "image_url": "/uploads/1764054097527.jpg",
+  "description": "The Kodaikanal Nature Tour is a peaceful and refreshing South Indian travel experience filled with misty mountains, cool weather, and scenic viewpoints. The trip begins at the famous Kodaikanal Lake, where visitors can enjoy boating, cycling, or simply relaxing by the water.\r\n\r\nThe tour includes iconic attractions such as Coaker’s Walk, Pine Forest, Guna Caves, Silent Valley View, and Pillar Rocks — each offering picture-perfect landscapes. The cool breeze, tall pine trees, and fresh mountain air make this a relaxing escape from everyday stress.\r\n\r\nTravelers also get to enjoy homemade chocolates, local markets, and small cafés around the lake. This package is perfect for couples, families, and anyone looking for a simple, beautiful, and calming getaway in South India."
+}
+
+[2025-11-28T21:17:48.652Z] Edit Package Request Body: {
+  "title": "Munnar Tea Valley Biking Trail",
+  "category": "Biking",
+  "price": "4000",
+  "suitable_for": "Age 22 - 30",
+  "start_date": "2025-11-27",
+  "end_date": "2025-11-29",
+  "nights": "2",
+  "duration": "3 Days",
+  "difficulty": "Moderate",
+  "location": "Kerala",
+  "inclusions_stay": "",
+  "inclusions_food": "",
+  "inclusions_riding_experience": "",
+  "inclusions_fuel": "",
+  "inclusions_guide_support": "",
+  "image_url": "/uploads/1764352110846.png",
+  "description": "📌 Munnar Tea Valley Biking Trail – Description\r\n\r\nExperience the charm of Kerala’s hill paradise with an unforgettable biking journey through Munnar’s breathtaking tea valleys. This trail offers the perfect blend of adventure, nature, and peaceful mountain vibes.\r\n\r\n🌿 What Makes This Trail Special?\r\n\r\n🏞 Scenic Tea Plantation Routes\r\nRide through endless stretches of emerald-green tea gardens and misty rolling hills.\r\n\r\n🚴‍♂️ Smooth & Curvy Mountain Roads\r\nEnjoy a refreshing ride on winding roads surrounded by nature and cool mountain air.\r\n\r\n🌄 Stunning Viewpoints\r\nStop at iconic viewpoints offering panoramic views of valleys, lakes, and peaks.\r\n\r\n💧 Waterfalls & Nature Stops\r\nWitness picturesque waterfalls and serene natural spots ideal for photos and relaxation.\r\n\r\n🏡 Local Village Experience\r\nExplore the culture, lifestyle, and warm hospitality of Munnar’s hillside communities.\r\n\r\n🍃 Learn About Tea Heritage\r\nVisit tea estates and discover the process of tea cultivation and production.\r\n\r\n🍴 Authentic Kerala Flavours\r\nRelish delicious local meals prepared fresh in the hills.\r\n\r\n📸 Perfect for Photography Lovers\r\nEvery turn offers a postcard-worthy moment you won’t want to miss.\r\n\r\n🧘 Ideal for Beginners & Pros\r\nA comfortable, scenic ride suitable for all levels of bikers."
+}
+
+[2025-11-28T21:23:58.394Z] Edit Package Request Body: {
+  "title": "Munnar Tea Valley Biking Trail",
+  "category": "Biking",
+  "price": "4000",
+  "suitable_for": "Age 22 - 30",
+  "start_date": "2025-11-27",
+  "end_date": "2025-11-29",
+  "nights": "2",
+  "duration": "3 Days",
+  "difficulty": "Moderate",
+  "location": "Kerala",
+  "inclusions_stay": "",
+  "inclusions_food": "",
+  "inclusions_riding_experience": "",
+  "inclusions_fuel": "",
+  "inclusions_guide_support": "",
+  "image_url": "/uploads/1764352110846.png",
+  "description": "📌 Munnar Tea Valley Biking Trail – Description\r\n\r\nExperience the charm of Kerala’s hill paradise with an unforgettable biking journey through Munnar’s breathtaking tea valleys. This trail offers the perfect blend of adventure, nature, and peaceful mountain vibes.\r\n\r\n🌿 What Makes This Trail Special?\r\n\r\n🏞 Scenic Tea Plantation Routes\r\nRide through endless stretches of emerald-green tea gardens and misty rolling hills.\r\n\r\n🚴‍♂️ Smooth & Curvy Mountain Roads\r\nEnjoy a refreshing ride on winding roads surrounded by nature and cool mountain air.\r\n\r\n🌄 Stunning Viewpoints\r\nStop at iconic viewpoints offering panoramic views of valleys, lakes, and peaks.\r\n\r\n💧 Waterfalls & Nature Stops\r\nWitness picturesque waterfalls and serene natural spots ideal for photos and relaxation.\r\n\r\n🏡 Local Village Experience\r\nExplore the culture, lifestyle, and warm hospitality of Munnar’s hillside communities.\r\n\r\n🍃 Learn About Tea Heritage\r\nVisit tea estates and discover the process of tea cultivation and production.\r\n\r\n🍴 Authentic Kerala Flavours\r\nRelish delicious local meals prepared fresh in the hills.\r\n\r\n📸 Perfect for Photography Lovers\r\nEvery turn offers a postcard-worthy moment you won’t want to miss.\r\n\r\n🧘 Ideal for Beginners & Pros\r\nA comfortable, scenic ride suitable for all levels of bikers."
+}
+
+[2025-11-29T01:35:16.735Z] Edit Package Request Body: {
+  "title": "Kolli Hills Trek",
+  "category": "Trekking",
+  "price": "1500",
+  "suitable_for": "Age 21 to 60",
+  "start_date": "",
+  "end_date": "",
+  "nights": "0",
+  "duration": "",
+  "difficulty": "Easy",
+  "location": "Tamil Nadu",
+  "inclusions_stay": "",
+  "inclusions_food": "",
+  "inclusions_riding_experience": "",
+  "inclusions_fuel": "",
+  "inclusions_guide_support": "",
+  "image_url": "/uploads/1764052369437.webp",
+  "description": "The Kolli Hills Trek is one of Tamil Nadu’s most exciting and beginner-friendly mountain adventures. Famous for its lush forests, mist-covered roads, and the legendary “70 Hairpin Bends”, Kolli Hills offers a refreshing escape into pure nature.\r\n\r\nThe trek usually starts from the foothills and leads you toward the stunning Agaya Gangai Waterfalls, one of the major highlights. The route includes stone steps, forest trails, and scenic viewpoints where you can stop and enjoy the cool mountain breeze. As you climb down to reach the waterfalls, you’ll hear the powerful roar of water long before you see it — and when you finally witness the tall waterfall dropping into a crystal-clear pool, it feels magical.\r\n\r\nThe trail is surrounded by thick greenery, wildflowers, small streams, and fresh air that instantly recharges your mind. This trek is perfect for beginners, college groups, or families who want a mix of adventure and nature beauty without any difficulty.\r\n\r\nKolli Hills is simple, safe, scenic, and incredibly rewarding — making it one of the best trekking options in South India."
+}
+
+[2025-11-29T01:36:57.334Z] Edit Package Request Body: {
+  "title": "Kedarkantha Trek",
+  "category": "Trekking",
+  "price": "7500",
+  "suitable_for": "Age 22 - 30",
+  "start_date": "2025-11-29",
+  "end_date": "2025-12-06",
+  "nights": "7",
+  "duration": "8 Days",
+  "difficulty": "Moderate",
+  "location": "Sankri, Uttarakhand",
+  "inclusions_stay": "",
+  "inclusions_food": "",
+  "inclusions_riding_experience": "",
+  "inclusions_fuel": "",
+  "inclusions_guide_support": "",
+  "image_url": "/uploads/1764051756375.avif",
+  "description": "The Kedarkantha Trek is one of India’s most loved winter treks, famous for its stunning snow trails and 360° summit views. Starting from the quiet village of Sankri, the trail takes you through dense pine forests, frozen lakes, and wide-open meadows. As you gradually climb, you’ll witness breathtaking landscapes, including snow-covered peaks glowing golden during sunrise.\r\n\r\nThe final summit push is the most thrilling part — a steep climb that rewards you with panoramic views of Swargarohini, Black Peak, Bandarpoonch, and the entire Himalayan range. Camping under star-filled skies at Juda Ka Talab and Kedarkantha base is equally magical.\r\n\r\nPerfect for beginners, this trek offers adventure, beauty, and a peaceful escape into nature."
+}
+
+[2025-11-29T01:40:09.505Z] Edit Package Request Body: {
+  "title": "Manali to Leh Biking Expedition",
+  "category": "Biking",
+  "price": "12999",
+  "suitable_for": "",
+  "start_date": "",
+  "end_date": "",
+  "nights": "0",
+  "duration": "",
+  "difficulty": "Moderate",
+  "location": "Manali, Himachal Pradesh",
+  "inclusions_stay": "",
+  "inclusions_food": "",
+  "inclusions_riding_experience": "",
+  "inclusions_fuel": "",
+  "inclusions_guide_support": "",
+  "image_url": "/uploads/1764052716672.jpg",
+  "description": "The Manali–Leh Biking Expedition is one of the most thrilling motorcycle journeys in the world. This legendary route takes you through the raw beauty of the Himalayas — towering mountains, snow-covered passes, deep valleys, and crystal-clear lakes.\r\n\r\nRiders cross iconic high-altitude passes like Rohtang La, Baralacha La, Nakee La, and the mighty Tanglang La, one of the world’s highest motorable roads. The changing landscapes keep you speechless — from lush green valleys and waterfalls to cold deserts of Ladakh.\r\n\r\nCamping under starry skies, riding through the More Plains, and reaching Leh after days of adventure gives riders a huge sense of achievement. Perfect for thrill-seekers who want a once-in-a-lifetime mountain biking experience."
+}
+
+[2025-11-29T01:42:04.457Z] Edit Package Request Body: {
+  "title": "Satpura Forest Biking Trail",
+  "category": "Biking",
+  "price": "6500",
+  "suitable_for": "",
+  "start_date": "",
+  "end_date": "",
+  "nights": "0",
+  "duration": "",
+  "difficulty": "Moderate",
+  "location": "Madhya Pradesh",
+  "inclusions_stay": "",
+  "inclusions_food": "",
+  "inclusions_riding_experience": "",
+  "inclusions_fuel": "",
+  "inclusions_guide_support": "",
+  "image_url": "/uploads/1764053063295.avif",
+  "description": "The Satpura Jungle Biking Trail is a unique off-road biking experience through the heart of central India’s forests. The trail runs along the edges of Satpura National Park, giving riders a perfect mix of jungle tracks, red-soil paths, small streams, and tribal villages.\r\n\r\nYou’ll bike through thick sal and teak forests, spot deer grazing, hear rare birds calling, and feel fresh cool winds as you ride through untouched nature. The trail also includes lake viewpoints, forest watchtowers, and scenic resting points perfect for photography.\r\n\r\nThis is an ideal adventure for nature lovers, beginners, and anyone who wants to explore India’s hidden forest landscapes in a safe and thrilling way."
+}
+
+[2025-11-29T01:42:56.736Z] Edit Package Request Body: {
+  "title": "Ladakh",
+  "category": "Biking",
+  "price": "6000",
+  "suitable_for": "Age 21 to 60",
+  "start_date": "2025-11-29",
+  "end_date": "2025-12-06",
+  "nights": "7",
+  "duration": "8 Days",
+  "difficulty": "Hard",
+  "location": "Ladakh",
+  "inclusions_stay": "",
+  "inclusions_food": "",
+  "inclusions_riding_experience": "",
+  "inclusions_fuel": "",
+  "inclusions_guide_support": "",
+  "image_url": "",
+  "description": ""
+}
+
+[2025-11-29T01:43:43.579Z] Edit Package Request Body: {
+  "title": "Kodaikanal Lake & Valley Tour",
+  "category": "Tourism",
+  "price": "3990",
+  "suitable_for": "",
+  "start_date": "",
+  "end_date": "",
+  "nights": "0",
+  "duration": "",
+  "difficulty": "Easy",
+  "location": "Kodaikanal, Tamil Nadu",
+  "inclusions_stay": "",
+  "inclusions_food": "",
+  "inclusions_riding_experience": "",
+  "inclusions_fuel": "",
+  "inclusions_guide_support": "",
+  "image_url": "/uploads/1764054097527.jpg",
+  "description": "The Kodaikanal Nature Tour is a peaceful and refreshing South Indian travel experience filled with misty mountains, cool weather, and scenic viewpoints. The trip begins at the famous Kodaikanal Lake, where visitors can enjoy boating, cycling, or simply relaxing by the water.\r\n\r\nThe tour includes iconic attractions such as Coaker’s Walk, Pine Forest, Guna Caves, Silent Valley View, and Pillar Rocks — each offering picture-perfect landscapes. The cool breeze, tall pine trees, and fresh mountain air make this a relaxing escape from everyday stress.\r\n\r\nTravelers also get to enjoy homemade chocolates, local markets, and small cafés around the lake. This package is perfect for couples, families, and anyone looking for a simple, beautiful, and calming getaway in South India."
+}
+
+[2025-11-29T01:52:47.829Z] Edit Package Request Body: {
+  "title": "Kedarkantha Trek",
+  "category": "Trekking",
+  "price": "7500",
+  "suitable_for": "Age 22 - 30",
+  "start_date": "2025-11-29",
+  "end_date": "2025-12-06",
+  "nights": "7",
+  "duration": "8 Days",
+  "difficulty": "Moderate",
+  "location": "Sankri, Uttarakhand",
+  "inclusions_stay": "Hotel",
+  "inclusions_food": "Food",
+  "inclusions_riding_experience": "Safety",
+  "inclusions_fuel": "",
+  "inclusions_guide_support": "Guide & Support",
+  "image_url": "/uploads/1764380217318.jpeg",
+  "description": "The Kedarkantha Trek is one of India’s most loved winter treks, famous for its stunning snow trails and 360° summit views. Starting from the quiet village of Sankri, the trail takes you through dense pine forests, frozen lakes, and wide-open meadows. As you gradually climb, you’ll witness breathtaking landscapes, including snow-covered peaks glowing golden during sunrise.\r\n\r\nThe final summit push is the most thrilling part — a steep climb that rewards you with panoramic views of Swargarohini, Black Peak, Bandarpoonch, and the entire Himalayan range. Camping under star-filled skies at Juda Ka Talab and Kedarkantha base is equally magical.\r\n\r\nPerfect for beginners, this trek offers adventure, beauty, and a peaceful escape into nature."
+}
+
+[2025-12-14T07:16:35.049Z] Edit Package Request Body: {
+  "title": "Sandakphu Phalut",
+  "category": "Trekking",
+  "price": "13999",
+  "suitable_for": "21-60",
+  "start_date": "2026-05-01",
+  "end_date": "2026-05-07",
+  "nights": "6",
+  "duration": "7 Days",
+  "difficulty": "Easy",
+  "location": "Darjeeling",
+  "inclusions_stay": "",
+  "inclusions_food": "",
+  "inclusions_riding_experience": "",
+  "inclusions_fuel": "",
+  "inclusions_guide_support": "",
+  "image_url": "/uploads/1765085987360.jpeg",
+  "description": "Sandakphu or Sandakpur at 3,636 m (11,929 ft)[1] is a mountain peak in the Singalila Ridge on the border between India and Nepal. It is the highest point of the ridge and of the state of West Bengal, India. The peak is located at the edge of the Singalila National Park and has a small village on the summit with a few hotels. Four of the five highest peaks in the world, Everest, Kangchenjunga, Lhotse and Makalu can be seen from its summit. It also affords a pristine view of the entire Kangchenjunga Range. Sandakphu is also known as the land of poisonous flowers."
+}
+
+[2025-12-14T07:18:31.678Z] Edit Package Request Body: {
+  "title": "Manali Tour Package",
+  "category": "Tourism",
+  "price": "6999",
+  "suitable_for": "",
+  "start_date": "2025-12-14",
+  "end_date": "2025-12-17",
+  "nights": "3",
+  "duration": "4 Days",
+  "difficulty": "Easy",
+  "location": "Manali",
+  "inclusions_stay": "",
+  "inclusions_food": "",
+  "inclusions_riding_experience": "",
+  "inclusions_fuel": "",
+  "inclusions_guide_support": "",
+  "image_url": "/uploads/1765086292226.jpeg",
+  "description": "Manali (Hindi: manālī, pronounced [mənaːliː]) is a resort town, near Kullu town in the Kullu district in the Indian state of Himachal Pradesh.[2] It is situated at the northern end of the Kullu Valley, formed by the Beas River. The town is located in the Kullu district, approximately 270 kilometres (170 mi) north of the state capital of Shimla and 544 kilometres (338 mi) northeast of the national capital of New Delhi. Manali is a popular tourist destination in India and serves as the gateway to the Lahaul and Spiti district as well as the city of Leh in Ladakh.[3]"
+}

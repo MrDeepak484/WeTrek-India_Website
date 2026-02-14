@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Package - We Trek India</title>
+    <link rel="stylesheet" href="/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="admin-container">
+        <div class="form-container" style="margin: 50px auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2>Edit Package</h2>
+                <a href="/admin/dashboard" class="btn-delete" style="text-decoration: none;">Back to Dashboard</a>
+            </div>
+
+            <form action="/admin/edit-package/<%= package.id %>" method="POST" enctype="multipart/form-data">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Title</label>
+                        <input type="text" name="title" class="form-control" value="<%= package.title %>" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select name="category" class="form-control">
+                            <option value="Trekking" <%=package.category==='Trekking' ? 'selected' : '' %>>Trekking
+                            </option>
+                            <option value="Biking" <%=package.category==='Biking' ? 'selected' : '' %>>Biking</option>
+                            <option value="Tourism" <%=package.category==='Tourism' ? 'selected' : '' %>>Tourism
+                            </option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Price (₹)</label>
+                        <input type="number" name="price" class="form-control" value="<%= package.price %>" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Suitable For</label>
+                        <input type="text" name="suitable_for" class="form-control" value="<%= package.suitable_for %>"
+                            placeholder="Age 21–60" />
+                    </div>
+                    <div class="form-group">
+                        <label>Reporting Dates</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="date" name="start_date" id="start_date_edit" class="form-control"
+                                value="<%= package.start_date ? new Date(package.start_date).toISOString().substring(0, 10) : '' %>" />
+                            <input type="date" name="end_date" id="end_date_edit" class="form-control"
+                                value="<%= package.end_date ? new Date(package.end_date).toISOString().substring(0, 10) : '' %>" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Duration / Nights</label>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span id="duration_display_edit">
+                                <%= package.duration || '0 Days' %>
+                            </span> /
+                            <input type="number" min="0" name="nights" id="nights_input_edit" class="form-control"
+                                style="width: 80px;" value="<%= package.nights || 0 %>" />
+                        </div>
+                        <input type="hidden" name="duration" id="duration_input_edit" value="<%= package.duration %>" />
+                    </div>
+                    <div class="form-group">
+                        <label>Difficulty</label>
+                        <select name="difficulty" class="form-control">
+                            <option value="Easy" <%=package.difficulty==='Easy' ? 'selected' : '' %>>Easy</option>
+                            <option value="Moderate" <%=package.difficulty==='Moderate' ? 'selected' : '' %>>Moderate
+                            </option>
+                            <option value="Hard" <%=package.difficulty==='Hard' ? 'selected' : '' %>>Hard</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" name="location" class="form-control" value="<%= package.location %>"
+                            required>
+                    </div>
+
+                    <!-- Extra Fields Preserved -->
+                    <div class="form-group full-width">
+                        <label>Inclusions</label>
+                        <div
+                            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;">
+                            <input type="text" name="inclusions_stay" class="form-control" placeholder="Stay"
+                                value="<%= package.inclusions ? package.inclusions.stay : '' %>">
+                            <input type="text" name="inclusions_food" class="form-control" placeholder="Food"
+                                value="<%= package.inclusions ? package.inclusions.food : '' %>">
+                            <input type="text" name="inclusions_riding_experience" class="form-control"
+                                placeholder="Riding Experience"
+                                value="<%= package.inclusions ? package.inclusions.riding_experience : '' %>">
+                            <input type="text" name="inclusions_fuel" class="form-control" placeholder="Fuel"
+                                value="<%= package.inclusions ? package.inclusions.fuel : '' %>">
+                            <input type="text" name="inclusions_guide_support" class="form-control"
+                                placeholder="Guide & Support"
+                                value="<%= package.inclusions ? package.inclusions.guide_support : '' %>">
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Image Upload</label>
+                        <% if (package.image_url) { %>
+                            <div style="margin-bottom: 10px;">
+                                <img src="<%= package.image_url %>" alt="Current Image"
+                                    style="height: 100px; width: auto; border-radius: 4px;">
+                                <p style="font-size: 0.8rem; color: #666;">Current: <%= package.image_url %>
+                                </p>
+                            </div>
+                            <% } %>
+                                <input type="file" name="image" class="form-control" accept="image/*">
+                                <input type="hidden" name="image_url" value="<%= package.image_url %>">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Description</label>
+                        <textarea name="description" class="form-control" rows="6"><%= package.description %></textarea>
+                    </div>
+                </div>
+                <div class="form-actions" style="margin-top: 20px;">
+                    <button type="submit" class="btn-primary">Update Package</button>
+                    <a href="/admin/dashboard" class="btn-secondary"
+                        style="text-decoration: none; display: inline-block; text-align: center;">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+        // Auto calculate and update duration when dates change for Edit Package form
+        const startDateEditInput = document.getElementById('start_date_edit');
+        const endDateEditInput = document.getElementById('end_date_edit');
+        const durationEditDisplay = document.getElementById('duration_display_edit');
+        const durationEditInput = document.getElementById('duration_input_edit');
+
+        function updateDurationEdit() {
+            const startDate = new Date(startDateEditInput.value);
+            const endDate = new Date(endDateEditInput.value);
+            if (startDateEditInput.value && endDateEditInput.value && endDate >= startDate) {
+                const diffTime = endDate.getTime() - startDate.getTime();
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1; // Include both start and end date
+                durationEditDisplay.textContent = diffDays + ' Days';
+                durationEditInput.value = diffDays + ' Days';
+            } else {
+                durationEditDisplay.textContent = '0 Days';
+                durationEditInput.value = '';
+            }
+        }
+
+        startDateEditInput.addEventListener('change', updateDurationEdit);
+        endDateEditInput.addEventListener('change', updateDurationEdit);
+
+        // Initialize duration on page load if dates are pre-filled
+        document.addEventListener('DOMContentLoaded', updateDurationEdit);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Offline Payment Instructions - WE TREK INDIA</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <style>
+    body{font-family:Inter, Poppins, sans-serif;background:#f4f7fb;padding:40px;}
+    .panel{max-width:800px;margin:20px auto;background:#fff;padding:24px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+    .muted{color:#6c757d}
+    .bank{font-weight:600}
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h3>Offline Payment - Bank Transfer</h3>
+    <p class="muted">Follow the bank transfer instructions below. After transfer, upload the payment proof or contact us at <strong>wetrekindia@gmail.com</strong> with your payment details.</p>
+
+    <div class="mb-3">
+      <div class="bank">Account Name: WE TREK INDIA</div>
+      <div>Bank: Example Bank</div>
+      <div>Account Number: 123456789012</div>
+      <div>IFSC: EXAMP000000</div>
+      <div>Branch: Chennai</div>
+    </div>
+
+    <hr>
+
+    <div class="mb-3">
+      <label class="form-label">Upload Transfer Screenshot / UTR (optional)</label>
+      <input type="file" id="proof" class="form-control">
+    </div>
+
+    <div class="d-flex gap-2">
+      <button id="confirmBtn" class="btn btn-primary">I have paid — Confirm</button>
+      <a class="btn btn-outline-secondary" href="/">Cancel</a>
+    </div>
+
+    <div id="msg" class="mt-3"></div>
+  </div>
+
+  <script>
+    const qs = new URLSearchParams(window.location.search);
+    const plan = qs.get('plan') || '';
+    const amount = qs.get('amount') || '';
+    // show plan details in UI if needed
+
+    document.getElementById('confirmBtn').addEventListener('click', () => {
+      const proof = document.getElementById('proof').files[0];
+      // For demo: we'll just show a simple confirmation message.
+      // In real app: upload proof to server and mark payment pending verification.
+      document.getElementById('msg').innerHTML = '<div class="alert alert-success">Thanks — your offline payment has been noted. We will verify and activate your membership shortly.</div>';
+      // Optionally save to local storage or call your backend:
+      // fetch('/api/offline-payment', { method: 'POST', body: formData })
+    });
+  </script>
+</body>
+</html>

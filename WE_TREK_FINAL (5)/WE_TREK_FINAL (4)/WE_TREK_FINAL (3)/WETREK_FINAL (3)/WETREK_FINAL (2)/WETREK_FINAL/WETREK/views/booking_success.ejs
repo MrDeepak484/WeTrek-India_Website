@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed - We Trek India</title>
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f9fafb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .success-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .success-icon {
+            color: #27ae60;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            color: #7f8c8d;
+            margin-bottom: 2rem;
+        }
+
+        .qr-code {
+            margin: 2rem 0;
+            border: 2px dashed #bdc3c7;
+            padding: 1rem;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .qr-code img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="success-container">
+        <div class="success-icon">✓</div>
+        <h1>Booking Confirmed!</h1>
+        <p>Thank you, <%= user.name %>. Your booking for <strong>
+                    <%= pkg.title %>
+                </strong> has been confirmed.</p>
+
+        <div class="qr-code">
+            <img src="<%= qrCodeUrl %>" alt="Booking QR Code">
+            <p style="font-size: 0.9rem; margin-bottom: 0;">Show this QR code at the venue</p>
+        </div>
+
+        <p>A confirmation email with this QR code has also been sent to <%= user.email %>.</p>
+
+        <a href="/profile" class="btn">View My Bookings</a>
+        <br><br>
+        <a href="/" style="color: #95a5a6; text-decoration: none; font-size: 0.9rem;">Back to Home</a>
+    </div>
+</body>
+
+</html>

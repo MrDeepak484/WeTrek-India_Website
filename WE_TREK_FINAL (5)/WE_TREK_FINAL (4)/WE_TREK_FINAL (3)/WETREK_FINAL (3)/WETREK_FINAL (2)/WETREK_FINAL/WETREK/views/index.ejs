@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>We Trek India - Explore the World</title>
+    <meta name="description"
+        content="Discover breathtaking views and unforgettable tourism experiences with We Trek India.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/style.css">
+
+    <style>
+        :root {
+            --primary-color: #0e94c9;
+            --primary-dark: #1d4ed8;
+            --secondary-color: #f59e0b;
+            --secondary-dark: #d97706;
+            --text-dark: #0f172a;
+            --text-gray: #64748b;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius-lg: 16px;
+            --radius-md: 12px;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-bottom: 4rem;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(rgba(15, 23, 42, 0.4), rgba(15, 23, 42, 0.7));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 0 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+        }
+
+        .btn-outline {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid white;
+            backdrop-filter: blur(4px);
+        }
+
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--text-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section.bg-light {
+            background-color: #f1f5f9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--text-dark);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary-color);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* Grid Layouts */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-image {
+            height: 240px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-image img {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 0 1rem;
+            color: var(--text-dark);
+        }
+
+        .card-details {
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .card-info-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        .card-info-row svg {
+            width: 18px;
+            height: 18px;
+            margin-right: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .card-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-top: 0.5rem;
+        }
+
+        .card-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: auto;
+        }
+
+        .btn-card-outline {
+            text-align: center;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-card-outline:hover {
+            background-color: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        .btn-card-primary {
+            text-align: center;
+            padding: 0.75rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-card-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Membership Section */
+        .membership-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            max-width: 1100px;
+            margin: 0 auto;
+            border: 1px solid #e2e8f0;
+        }
+
+        .membership-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .plan-column {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-right: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            transition: background-color 0.2s;
+        }
+
+        .plan-column:last-child {
+            border-right: none;
+        }
+
+        .plan-column:hover {
+            background-color: #f8fafc;
+        }
+
+        .plan-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+        }
+
+        .plan-duration {
+            font-size: 1rem;
+            color: var(--text-gray);
+            font-weight: 400;
+        }
+
+        .plan-features {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 2.5rem;
+            text-align: left;
+            flex-grow: 1;
+        }
+
+        .plan-features li {
+            margin-bottom: 1rem;
+            color: var(--text-gray);
+            display: flex;
+            align-items: center;
+        }
+
+        .check-icon {
+            color: #10b981;
+            margin-right: 0.75rem;
+            font-weight: bold;
+        }
+
+        .cross-icon {
+            color: #ef4444;
+            margin-right: 0.75rem;
+            font-weight: bold;
+        }
+
+        .disabled {
+            opacity: 0.5;
+            text-decoration: line-through;
+        }
+
+        .subscribe-btn {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 50px;
+            border: 2px solid var(--primary-color);
+            background: transparent;
+            color: var(--primary-color);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .subscribe-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #1e293b;
+            color: #cbd5e1;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-heading {
+            color: white;
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icons a {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: var(--secondary-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            font-size: 1.75rem;
+            cursor: pointer;
+            color: #94a3b8;
+            transition: color 0.2s;
+            line-height: 1;
+        }
+
+        .close-modal:hover {
+            color: var(--text-dark);
+        }
+
+        .modal-actions {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .btn-proceed {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0.875rem 2.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-proceed:hover {
+            background-color: var(--secondary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-cancel {
+            background: transparent;
+            border: 1px solid #cbd5e1;
+            color: var(--text-dark);
+            padding: 0.875rem 2.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-cancel:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+        }
+
+        @media (max-width: 900px) {
+            .membership-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .plan-column {
+                border-right: none;
+                border-bottom: 1px solid #e2e8f0;
+            }
+
+            .plan-column:last-child {
+                border-bottom: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Chatbot Section Styles */
+        .chatbot-section {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-radius: var(--radius-lg);
+            margin: 2rem 0;
+            box-shadow: var(--shadow-md);
+        }
+
+        .chatbot-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .chatbot-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .chatbot-header .section-title {
+            color: white;
+            margin: 0;
+            position: static;
+            transform: none;
+            display: inline-block;
+        }
+
+        .chatbot-header .section-title::after {
+            background: white;
+        }
+
+        .chatbot-content {
+            padding: 2rem;
+        }
+
+        .chatbot-messages {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            height: 300px;
+            overflow-y: auto;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            padding: 1rem 1.25rem;
+            border-radius: 18px;
+            max-width: 70%;
+            word-wrap: break-word;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .message.bot {
+            background: white;
+            color: var(--text-dark);
+            align-self: flex-start;
+            border: 1px solid #e2e8f0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .message.user {
+            background: var(--secondary-color);
+            color: white;
+            align-self: flex-end;
+            margin-left: auto;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .chatbot-input-area {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .chatbot-input-area input {
+            flex: 1;
+            padding: 1rem 1.25rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 25px;
+            outline: none;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        .chatbot-input-area input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .chatbot-input-area button {
+            padding: 1rem 2rem;
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .chatbot-input-area button:hover {
+            background: var(--secondary-dark);
+            transform: translateY(-1px);
+        }
+
+        #clear-chat-btn {
+            background: #6b7280;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            transition: background 0.2s;
+        }
+
+        #clear-chat-btn:hover {
+            background: #4b5563;
+        }
+
+        @media (max-width: 768px) {
+            .chatbot-content {
+                padding: 1.5rem;
+            }
+
+            .chatbot-messages {
+                height: 250px;
+            }
+
+            .message {
+                max-width: 85%;
+                font-size: 0.9rem;
+            }
+
+            .chatbot-input-area {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .chatbot-input-area input {
+                width: 100%;
+            }
+
+            .chatbot-input-area button {
+                width: 100%;
+            }
+        }
+
+        /* New Chatbot Styles */
+        .new-chatbot-section {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-radius: var(--radius-lg);
+            margin: 2rem 0;
+            box-shadow: var(--shadow-md);
+        }
+
+        .new-chatbot-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .new-chatbot-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .new-chatbot-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .new-chatbot-close {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            font-size: 1.75rem;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+
+        .new-chatbot-close:hover {
+            opacity: 1;
+        }
+
+        .new-chatbot-messages {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            height: 300px;
+            overflow-y: auto;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .new-message {
+            margin-bottom: 1rem;
+            padding: 1rem 1.25rem;
+            border-radius: 18px;
+            max-width: 70%;
+            word-wrap: break-word;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .new-message.bot {
+            background: white;
+            color: var(--text-dark);
+            align-self: flex-start;
+            border: 1px solid #e2e8f0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .new-message.user {
+            background: var(--secondary-color);
+            color: white;
+            align-self: flex-end;
+            margin-left: auto;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .new-chatbot-input-area {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .new-chatbot-input-area input {
+            flex: 1;
+            padding: 1rem 1.25rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 25px;
+            outline: none;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        .new-chatbot-input-area input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .new-chatbot-input-area button {
+            padding: 1rem 2rem;
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .new-chatbot-input-area button:hover {
+            background: var(--secondary-dark);
+            transform: translateY(-1px);
+        }
+
+        #new-clear-chat-btn {
+            background: #6b7280;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            transition: background 0.2s;
+        }
+
+        #new-clear-chat-btn:hover {
+            background: #4b5563;
+        }
+
+        .new-floating-chat-icon {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .new-floating-chat-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.4);
+        }
+
+        .new-floating-chat-icon svg {
+            width: 24px;
+            height: 24px;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .new-chatbot-messages {
+                height: 250px;
+            }
+
+            .new-message {
+                max-width: 85%;
+                font-size: 0.9rem;
+            }
+
+            .new-chatbot-input-area {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .new-chatbot-input-area input {
+                width: 100%;
+            }
+
+            .new-chatbot-input-area button {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <%- include('partials/header') %>
+
+        <!-- Hero Section -->
+        <header id="home" class="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1 class="hero-title">Explore the World</h1>
+                <p class="hero-subtitle">Discover breathtaking views and unforgettable tourism experiences with We Trek
+                    India.</p>
+                <div class="hero-buttons">
+                    <a href="#membership" class="btn btn-primary">Join Now</a>
+                    <a href="#trekking" class="btn btn-outline">Explore</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Chatbot Section -->
+        <section class="new-chatbot-section" id="new-chatbot-section" style="display: none;">
+            <div class="new-chatbot-container">
+                <div class="new-chatbot-header">
+                    <h2 class="new-chatbot-title">Chat with We Trek India</h2>
+                    <span class="new-chatbot-close" id="new-chatbot-close">&times;</span>
+                </div>
+                <div class="new-chatbot-messages" id="new-chatbot-messages">
+                    <div class="new-message bot">Hello! How can I help you with your trekking adventure today?</div>
+                </div>
+                <div class="new-chatbot-input-area">
+                    <input type="text" id="new-chatbot-input" placeholder="Type your message...">
+                    <button id="new-chatbot-send">Send</button>
+                </div>
+                <button id="new-clear-chat-btn">Clear Chat</button>
+            </div>
+        </section>
+
+        <!-- Trekking Section -->
+        <section id="trekking" class="section">
+            <div class="container">
+                <h2 class="section-title">Popular Treks</h2>
+                <div class="grid-container">
+                    <% packages.sort((a, b) => b.id - a.id).filter(p=> p.category === 'Trekking').forEach(pkg => { %>
+                        <article class="card">
+                            <div class="card-image">
+                                <img src="<%= pkg.image_url || 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' %>"
+                                    alt="<%= pkg.title %>">
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">
+                                    <%= pkg.title %>
+                                </h3>
+                                <div class="card-details">
+                                    <div class="card-info-row">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        </svg>
+                                        <%= pkg.location %>
+                                    </div>
+                                    <div class="card-info-row">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                        <%= pkg.duration %>
+                                    </div>
+                                    <div class="card-info-row">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                                        </svg>
+                                        <%= pkg.difficulty %>
+                                    </div>
+                                    <div class="card-price">₹<%= pkg.price %>
+                                    </div>
+                                </div>
+                                <div class="card-actions">
+                                    <a href="/package/<%= pkg.id %>" class="btn-card-outline">View Details</a>
+                                    <a href="/payment/dummy-razorpay.html?amount=<%= pkg.price %>&plan=<%= encodeURIComponent(pkg.title) %>&packageId=<%= pkg.id %>" 
+                                       class="btn-card-primary" 
+                                       style="text-decoration: none; display: inline-block; text-align: center; padding: 0.75rem 1.5rem; border-radius: 8px;">Book Now</a>
+                                </div>
+                            </div>
+                        </article>
+                        <% }) %>
+                </div>
+            </div>
+        </section>
+
+        <!-- Biking Section -->
+        <section id="biking" class="section bg-light">
+            <div class="container">
+                <h2 class="section-title">Biking Adventures</h2>
+                <div class="grid-container">
+                    <% packages.sort((a, b) => b.id - a.id).filter(p=> p.category === 'Biking').forEach(pkg => { %>
+                        <article class="card">
+                            <div class="card-image">
+                                <img src="<%= pkg.image_url || 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' %>"
+                                    alt="<%= pkg.title %>">
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">
+                                    <%= pkg.title %>
+                                </h3>
+                                <div class="card-details">
+                                    <div class="card-info-row">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        </svg>
+                                        <%= pkg.location %>
+                                    </div>
+                                    <div class="card-info-row">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                        <%= pkg.duration %>
+                                    </div>
+                                    <div class="card-info-row">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                                        </svg>
+                                        <%= pkg.difficulty %>
+                                    </div>
+                                    <div class="card-price">₹<%= pkg.price %>
+                                    </div>
+                                </div>
+                                <div class="card-actions">
+                                    <a href="/package/<%= pkg.id %>" class="btn-card-outline">View Details</a>
+                                    <a href="/payment/dummy-razorpay.html?amount=<%= pkg.price %>&plan=<%= encodeURIComponent(pkg.title) %>&packageId=<%= pkg.id %>" 
+                                       class="btn-card-primary" 
+                                       style="text-decoration: none; display: inline-block; text-align: center; padding: 0.75rem 1.5rem; border-radius: 8px;">Book Now</a>
+                                </div>
+                            </div>
+                        </article>
+                        <% }) %>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tourism Section -->
+        <section id="tourism" class="section">
+            <div class="container">
+                <h2 class="section-title">Tourism Packages</h2>
+                <div class="grid-container">
+                    <% packages.sort((a, b) => b.id - a.id).filter(p=> p.category === 'Tourism').forEach(pkg => { %>
+                        <article class="card">
+                            <div class="card-image">
+                                <img src="<%= pkg.image_url || 'https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' %>"
+                                    alt="<%= pkg.title %>">
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">
+                                    <%= pkg.title %>
+                                </h3>
+                                <div class="card-details">
+                                    <div class="card-info-row">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        </svg>
+                                        <%= pkg.location %>
+                                    </div>
+                                    <div class="card-info-row">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                        <%= pkg.duration %>
+                                    </div>
+                                    <div class="card-info-row">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M3 21v-8a2 2 0 012-2h14a2 2 0 012 2v8" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M16 10V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v5" />
+                                        </svg>
+                                        Leisure
+                                    </div>
+                                    <div class="card-price">₹<%= pkg.price %>
+                                    </div>
+                                </div>
+                                <div class="card-actions">
+                                    <a href="/package/<%= pkg.id %>" class="btn-card-outline">View Details</a>
+                                    <a href="/payment/dummy-razorpay.html?amount=<%= pkg.price %>&plan=<%= encodeURIComponent(pkg.title) %>&packageId=<%= pkg.id %>" 
+                                       class="btn-card-primary" 
+                                       style="text-decoration: none; display: inline-block; text-align: center; padding: 0.75rem 1.5rem; border-radius: 8px;">Book Now</a>
+                                </div>
+                            </div>
+                        </article>
+                        <% }) %>
+                </div>
+            </div>
+        </section>
+
+        <!-- Membership Section -->
+        <section id="membership" class="section bg-light">
+            <div class="container">
+                <h2 class="section-title">Membership Plans</h2>
+                <div class="membership-card">
+                    <div class="membership-grid">
+                        <!-- Silver Plan -->
+                        <div class="plan-column">
+                            <h3 class="plan-name">Silver</h3>
+                            <div class="plan-price">₹2,500 <span class="plan-duration">/ 2 year</span></div>
+                            <ul class="plan-features">
+                                <li><span class="check-icon">✓</span> Access to Silver treks</li>
+                                <li><span class="check-icon">✓</span> 5% discount on gear</li>
+                                <li><span class="check-icon">✓</span> Monthly newsletter</li>
+                                <li class="disabled"><span class="cross-icon">✕</span> Priority booking</li>
+                                <li class="disabled"><span class="cross-icon">✕</span> Personal guide</li>
+                            </ul>
+                            <button class="subscribe-btn" onclick="openMembershipModal('Silver', '2,500')">Choose
+                                Silver</button>
+                        </div>
+
+                        <!-- Gold Plan -->
+                        <div class="plan-column">
+                            <h3 class="plan-name">Gold</h3>
+                            <div class="plan-price">₹5,000 <span class="plan-duration">/ 5 year</span></div>
+                            <ul class="plan-features">
+                                <li><span class="check-icon">✓</span> Access to all treks</li>
+                                <li><span class="check-icon">✓</span> 15% discount on gear</li>
+                                <li><span class="check-icon">✓</span> Weekly newsletter</li>
+                                <li><span class="check-icon">✓</span> Priority booking</li>
+                                <li class="disabled"><span class="cross-icon">✕</span> Personal guide</li>
+                            </ul>
+                            <button class="subscribe-btn" onclick="openMembershipModal('Gold', '5,000')">Choose
+                                Gold</button>
+                        </div>
+
+                        <!-- Elite Plan -->
+                        <div class="plan-column">
+                            <h3 class="plan-name">Elite</h3>
+                            <div class="plan-price">₹12,000 <span class="plan-duration">/ LifeTime</span></div>
+                            <ul class="plan-features">
+                                <li><span class="check-icon">✓</span> All access pass</li>
+                                <li><span class="check-icon">✓</span> 25% discount on gear</li>
+                                <li><span class="check-icon">✓</span> Exclusive events</li>
+                                <li><span class="check-icon">✓</span> Priority booking</li>
+                                <li><span class="check-icon">✓</span> Personal guide</li>
+                            </ul>
+                            <button class="subscribe-btn" onclick="openMembershipModal('Elite', '12,000')">Choose
+                                Elite</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer" id="contact">
+            <div class="container footer-grid">
+                <div class="footer-col">
+                    <h4 class="footer-heading">About Us</h4>
+                    <p style="opacity: 0.8;">We Trek India is your gateway to the most thrilling adventures in the
+                        Indian Himalayas and beyond. Join us for safe, sustainable, and spectacular journeys.</p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#trekking">Trekking</a></li>
+                        <li><a href="#biking">Biking</a></li>
+                        <li><a href="#tourism">Tourism</a></li>
+                        <li><a href="#membership">Membership</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-heading">Contact Info</h4>
+                    <p style="opacity: 0.8; margin-bottom: 0.5rem;">123 Adventure Lane, Dehradun, Uttarakhand, India</p>
+                    <p style="opacity: 0.8; margin-bottom: 0.5rem;">Email: info@wetrekindia.com</p>
+                    <p style="opacity: 0.8;">Phone: +91 98765 43210</p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-heading">Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg></a>
+                        <a href="#" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="20"
+                                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg></a>
+                        <a href="#" aria-label="Twitter"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z">
+                                </path>
+                            </svg></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 We Trek India. All rights reserved.</p>
+            </div>
+        </footer>
+
+        <!-- Booking Confirmation Modal -->
+        <div id="bookingModal" class="modal-overlay" style="display: none;">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeBookingModal()">&times;</span>
+                <h3 style="margin-top: 0; color: #1e293b; font-size: 1.75rem; margin-bottom: 0.5rem;">Confirm Booking
+                </h3>
+                <p style="color: #64748b; margin-bottom: 2rem;">Proceed with payment to complete your booking?</p>
+                <div class="modal-actions">
+                    <button onclick="submitBooking()" class="btn-proceed">Proceed</button>
+                    <button onclick="closeBookingModal()" class="btn-cancel">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Membership Confirmation Modal -->
+        <div id="membershipModal" class="modal-overlay" style="display: none;">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeMembershipModal()">&times;</span>
+                <h3 style="margin-top: 0; color: #1e293b; font-size: 1.75rem; margin-bottom: 0.5rem;">Confirm Membership
+                </h3>
+                <p id="membershipModalText" style="color: #64748b; margin-bottom: 2rem;"></p>
+                <div class="modal-actions">
+                    <button onclick="submitMembership()" class="btn-proceed">Proceed</button>
+                    <button onclick="closeMembershipModal()" class="btn-cancel">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div id="successModal" class="modal-overlay" style="display: none;">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeSuccessModal()">&times;</span>
+                <div style="color: #10b981; font-size: 4.5rem; margin-bottom: 0.5rem; line-height: 1;">✓</div>
+                <h3 style="margin-top: 0; color: #1e293b; font-size: 1.75rem; margin-bottom: 0.5rem;">Booking Confirmed!
+                </h3>
+                <p id="successMessage" style="color: #64748b; margin: 0.5rem 0;"></p>
+                <div id="qrCodeContainer"
+                    style="margin: 2rem 0; border: 2px dashed #e2e8f0; padding: 20px; display: inline-block; border-radius: 16px; background: #f8fafc;">
+                    <img id="successQrCode" src="" alt="QR Code" style="max-width: 100%; height: auto; display: block;">
+                </div>
+                <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0;">Show this QR code at the venue</p>
+                <div class="modal-actions">
+                    <button onclick="closeSuccessModal()" class="btn-proceed">OK, Got it!</button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // Pass user auth status to JS
+            window.isLoggedIn = "<%= typeof user !== 'undefined' && user ? 'true' : 'false' %>" === "true";
+            console.log('User Logged In Status:', window.isLoggedIn);
+
+            let currentPackageId = null;
+
+            function openBookingModal(packageId) {
+                console.log('Opening booking modal for package:', packageId);
+                console.log('Is Logged In:', window.isLoggedIn);
+
+                if (!window.isLoggedIn) {
+                    window.location.href = '/login/user';
+                    return;
+                }
+                currentPackageId = packageId;
+                document.getElementById('bookingModal').style.display = 'flex';
+            }
+
+            function closeBookingModal() {
+                document.getElementById('bookingModal').style.display = 'none';
+                currentPackageId = null;
+            }
+            function closeSuccessModal() {
+                document.getElementById('successModal').style.display = 'none';
+            }
+
+            function submitBooking() {
+                console.log('submitBooking called');
+                if (!currentPackageId) {
+                    console.error('No currentPackageId set');
+                    return;
+                }
+
+                const form = document.getElementById('bookingForm-' + currentPackageId);
+                if (!form) {
+                    console.error('Form not found for package:', currentPackageId);
+                    alert('Error: Booking form not found. Please refresh and try again.');
+                    return;
+                }
+
+                const actionUrl = form.action;
+                console.log('Submitting booking for package:', currentPackageId, 'URL:', actionUrl);
+
+                // Show loading state
+                const proceedBtn = document.querySelector('#bookingModal .btn-proceed');
+                const originalText = proceedBtn.innerText;
+                proceedBtn.innerText = 'Processing...';
+                proceedBtn.disabled = true;
+
+                fetch(actionUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                })
+                    .then(response => {
+                        console.log('Response status:', response.status);
+                        return response.json();
+                    })
+                    .then(data => {
+                        console.log('Response data:', data);
+                        if (data.success) {
+                            closeBookingModal();
+
+                            // Populate Success Modal
+                            document.getElementById('successMessage').innerText = data.message;
+                            document.getElementById('successQrCode').src = data.qrCodeUrl;
+
+                            // Show Success Modal
+                            document.getElementById('successModal').style.display = 'flex';
+                        } else {
+                            console.error('Booking failed:', data.message);
+                            alert('Booking Failed: ' + (data.message || 'Unknown error'));
+                            closeBookingModal();
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Fetch error:', error);
+                        alert('An error occurred while processing your request.');
+                        closeBookingModal();
+                    })
+                    .finally(() => {
+                        proceedBtn.innerText = originalText;
+                        proceedBtn.disabled = false;
+                    });
+            }
+
+            // Close modal if clicking outside
+            window.onclick = function (event) {
+                var bookingModal = document.getElementById('bookingModal');
+                var successModal = document.getElementById('successModal');
+                var membershipModal = document.getElementById('membershipModal');
+
+                if (event.target == bookingModal) {
+                    closeBookingModal();
+                }
+                if (event.target == successModal) {
+                    closeSuccessModal();
+                }
+                if (event.target == membershipModal) {
+                    closeMembershipModal();
+                }
+            }
+        </script>
+        <script src="/booking.js"></script>
+        <script src="/script.js"></script>
+
+        <!-- Floating Chat Icon -->
+        <div class="new-floating-chat-icon" id="new-floating-chat-icon" style="display: flex;">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+            </svg>
+        </div>
+
+        <script>
+            // New Chatbot Functionality
+            document.addEventListener('DOMContentLoaded', function() {
+                const newChatbotSection = document.getElementById('new-chatbot-section');
+                const newFloatingChatIcon = document.getElementById('new-floating-chat-icon');
+                const newChatbotClose = document.getElementById('new-chatbot-close');
+                const newChatbotMessages = document.getElementById('new-chatbot-messages');
+                const newChatbotInput = document.getElementById('new-chatbot-input');
+                const newChatbotSend = document.getElementById('new-chatbot-send');
+                const newClearChatBtn = document.getElementById('new-clear-chat-btn');
+
+                // Toggle chatbot visibility
+                newFloatingChatIcon.addEventListener('click', function() {
+                    newChatbotSection.style.display = 'block';
+                    newFloatingChatIcon.style.display = 'none';
+                });
+
+                newChatbotClose.addEventListener('click', function() {
+                    newChatbotSection.style.display = 'none';
+                    newFloatingChatIcon.style.display = 'flex';
+                });
+
+                // Send message function
+                function sendMessage() {
+                    const message = newChatbotInput.value.trim();
+                    if (message === '') return;
+
+                    // Add user message
+                    const userMessageDiv = document.createElement('div');
+                    userMessageDiv.className = 'new-message user';
+                    userMessageDiv.textContent = message;
+                    newChatbotMessages.appendChild(userMessageDiv);
+
+                    // Clear input
+                    newChatbotInput.value = '';
+
+                    // Scroll to bottom
+                    newChatbotMessages.scrollTop = newChatbotMessages.scrollHeight;
+
+                    // Simulate bot response (you can replace this with actual API call)
+                    setTimeout(() => {
+                        const botMessageDiv = document.createElement('div');
+                        botMessageDiv.className = 'new-message bot';
+                        botMessageDiv.textContent = 'Thank you for your message! Our team will get back to you soon.';
+                        newChatbotMessages.appendChild(botMessageDiv);
+                        newChatbotMessages.scrollTop = newChatbotMessages.scrollHeight;
+                    }, 1000);
+                }
+
+                // Send button click
+                newChatbotSend.addEventListener('click', sendMessage);
+
+                // Enter key press
+                newChatbotInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        sendMessage();
+                    }
+                });
+
+                // Clear chat
+                newClearChatBtn.addEventListener('click', function() {
+                    newChatbotMessages.innerHTML = '<div class="new-message bot">Hello! How can I help you with your trekking adventure today?</div>';
+                });
+            });
+        </script>
+</body>
+</html>

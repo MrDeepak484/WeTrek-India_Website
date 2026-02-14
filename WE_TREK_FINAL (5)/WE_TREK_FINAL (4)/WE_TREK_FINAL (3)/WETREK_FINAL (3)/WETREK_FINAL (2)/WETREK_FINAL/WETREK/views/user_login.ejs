@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Register - We Trek India</title>
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f8f9fa;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .login-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-top: 0.5rem;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: #FFC107;
+            border: none;
+            border-radius: 5px;
+            color: #333;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .toggle-link {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .alert {
+            padding: 0.75rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <h2>We Trek India</h2>
+            <p>Welcome back! Please login to continue.</p>
+        </div>
+
+        <% if (typeof error !=='undefined' && error) { %>
+            <div class="alert alert-danger">
+                <%= error %>
+            </div>
+            <% } %>
+
+                <% if (typeof success !=='undefined' && success) { %>
+                    <div class="alert alert-success">
+                        <%= success %>
+                    </div>
+                    <% } %>
+
+                        <% let currentMode='login' ; if (typeof mode !=='undefined' ) { currentMode=mode; } %>
+
+                            <% if (currentMode==='login' ) { %>
+                                <!-- Login Form -->
+                                <form action="/login/user" method="POST">
+                                    <div class="form-group">
+                                        <label>Email Address</label>
+                                        <input type="email" name="email" class="form-control" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Password</label>
+                                        <input type="password" name="password" class="form-control" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Login</button>
+                                </form>
+                                <div class="toggle-link">
+                                    Don't have an account? <a href="/login/user?mode=register">Register here</a>
+                                </div>
+
+                                <% } else if (currentMode==='register' ) { %>
+                                    <!-- Register Form -->
+                                    <form action="/register/send-otp" method="POST">
+                                        <div class="form-group">
+                                            <label>Username</label>
+                                            <input type="text" name="username" class="form-control" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Email Address</label>
+                                            <input type="email" name="email" class="form-control" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Phone Number</label>
+                                            <input type="tel" name="phone" class="form-control"
+                                                placeholder="10-digit number" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Password</label>
+                                            <input type="password" name="password" class="form-control" required>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary">Send OTP</button>
+                                    </form>
+                                    <div class="toggle-link">
+                                        Already have an account? <a href="/login/user">Login here</a>
+                                    </div>
+
+                                    <% } else if (currentMode==='verify-otp' ) { %>
+                                        <!-- OTP Verification Form -->
+                                        <form action="/register/verify" method="POST">
+                                            <div class="form-group">
+                                                <label>Enter OTP sent to your email</label>
+                                                <input type="text" name="otp" class="form-control"
+                                                    placeholder="6-digit OTP" required>
+                                            </div>
+                                            <button type="submit" class="btn btn-primary">Verify & Create
+                                                Account</button>
+                                        </form>
+                                        <% } %>
+    </div>
+</body>
+
+</html>

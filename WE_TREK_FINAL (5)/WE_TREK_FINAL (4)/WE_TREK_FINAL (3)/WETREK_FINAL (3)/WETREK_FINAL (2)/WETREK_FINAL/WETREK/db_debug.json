@@ -1,0 +1,93 @@
+{
+  "tableSchema": {
+    "id": {
+      "type": "INTEGER",
+      "allowNull": false,
+      "defaultValue": "nextval(\"Bookings_id_seq\"::regclass)",
+      "comment": null,
+      "special": [],
+      "primaryKey": true
+    },
+    "status": {
+      "type": "USER-DEFINED",
+      "allowNull": true,
+      "defaultValue": "Pending",
+      "comment": null,
+      "special": [
+        "Pending",
+        "Confirmed",
+        "Cancelled"
+      ],
+      "primaryKey": false
+    },
+    "booking_date": {
+      "type": "TIMESTAMP WITH TIME ZONE",
+      "allowNull": true,
+      "defaultValue": null,
+      "comment": null,
+      "special": [],
+      "primaryKey": false
+    },
+    "package_title": {
+      "type": "CHARACTER VARYING(255)",
+      "allowNull": true,
+      "defaultValue": null,
+      "comment": null,
+      "special": [],
+      "primaryKey": false
+    },
+    "package_price": {
+      "type": "INTEGER",
+      "allowNull": true,
+      "defaultValue": null,
+      "comment": null,
+      "special": [],
+      "primaryKey": false
+    },
+    "createdAt": {
+      "type": "TIMESTAMP WITH TIME ZONE",
+      "allowNull": false,
+      "defaultValue": null,
+      "comment": null,
+      "special": [],
+      "primaryKey": false
+    },
+    "updatedAt": {
+      "type": "TIMESTAMP WITH TIME ZONE",
+      "allowNull": false,
+      "defaultValue": null,
+      "comment": null,
+      "special": [],
+      "primaryKey": false
+    },
+    "userId": {
+      "type": "UUID",
+      "allowNull": true,
+      "defaultValue": null,
+      "comment": null,
+      "special": [],
+      "primaryKey": false
+    },
+    "packageId": {
+      "type": "INTEGER",
+      "allowNull": true,
+      "defaultValue": null,
+      "comment": null,
+      "special": [],
+      "primaryKey": false
+    }
+  },
+  "latestBooking": {
+    "id": 3,
+    "status": "Confirmed",
+    "booking_date": "2025-11-23T16:34:52.952Z",
+    "package_title": "Ladakh",
+    "package_price": 7000,
+    "createdAt": "2025-11-23T16:34:52.953Z",
+    "updatedAt": "2025-11-23T16:34:52.953Z",
+    "userId": null,
+    "packageId": null,
+    "User": null,
+    "Package": null
+  }
+}

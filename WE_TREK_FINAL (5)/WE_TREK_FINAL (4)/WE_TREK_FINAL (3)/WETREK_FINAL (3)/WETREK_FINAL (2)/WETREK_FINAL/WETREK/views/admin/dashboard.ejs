@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - We Trek India</title>
+    <link rel="stylesheet" href="/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <div class="nav-brand">We Trek Admin</div>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#" class="nav-link active" onclick="showSection('home', event)">Home</a></li>
+                <li><a href="#" class="nav-link" onclick="showSection('packages', event, 'Trekking')">Trekking</a></li>
+                <li><a href="#" class="nav-link" onclick="showSection('packages', event, 'Biking')">Biking</a></li>
+                <li><a href="#" class="nav-link" onclick="showSection('packages', event, 'Tourism')">Tourism</a></li>
+                <li><a href="#" class="nav-link" onclick="showSection('bookings', event)">Booking</a></li>
+                <li><a href="#" class="nav-link" onclick="showSection('users', event)">Users</a></li>
+                <li><a href="#" class="nav-link" onclick="showSection('membership-users', event)">Membership</a></li>
+                <li><a href="/admin/reports" class="nav-link">Reports</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="/admin/logout" class="logout-btn" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Home / Overview Section -->
+            <section id="home" class="section-content active">
+                <header class="section-header">
+                    <h1>Dashboard Overview</h1>
+                </header>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Total Revenue</h3>
+                            <p>₹<%= revenue.toLocaleString() %>
+                            </p>
+                        </div>
+                        <div class="stat-icon"><i class="fas fa-rupee-sign"></i></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Total Bookings</h3>
+                            <p>
+                                <%= bookingCount %>
+                            </p>
+                        </div>
+                        <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Total Users</h3>
+                            <p>
+                                <%= userCount %>
+                            </p>
+                        </div>
+                        <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Total Packages</h3>
+                            <p>
+                                <%= packages.length %>
+                            </p>
+                        </div>
+                        <div class="stat-icon"><i class="fas fa-box"></i></div>
+                    </div>
+                    <a href="/admin/reports" class="stat-card-link">
+                        <div class="stat-card">
+                            <div class="stat-info">
+                                <h3>Reports</h3>
+                                <p>0</p>
+                            </div>
+                            <div class="stat-icon"><i class="fas fa-file-alt"></i></div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Reports Sub-Boxes -->
+                <div id="reports-sub" class="reports-sub-grid" style="display: none;">
+                    <div class="stat-card" onclick="alert('Trekking Reports - Coming Soon')">
+                        <div class="stat-info">
+                            <h3>Trekking Reports</h3>
+                            <p>0</p>
+                        </div>
+                        <div class="stat-icon"><i class="fas fa-mountain"></i></div>
+                    </div>
+                    <div class="stat-card" onclick="alert('Biking Reports - Coming Soon')">
+                        <div class="stat-info">
+                            <h3>Biking Reports</h3>
+                            <p>0</p>
+                        </div>
+                        <div class="stat-icon"><i class="fas fa-bicycle"></i></div>
+                    </div>
+                    <div class="stat-card" onclick="alert('Tourism Reports - Coming Soon')">
+                        <div class="stat-info">
+                            <h3>Tourism Reports</h3>
+                            <p>0</p>
+                        </div>
+                        <div class="stat-icon"><i class="fas fa-map"></i></div>
+                    </div>
+                </div>
+
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <h3>Bookings Overview</h3>
+                        <canvas id="bookingsChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Package Categories</h3>
+                        <canvas id="categoriesChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="section-content">
+        <header class="section-header">
+            <h1 id="packages-title">Package Management</h1>
+            <button class="btn-primary" onclick="toggleAddForm()">+ Add New Package</button>
+        </header>
+
+        <!-- Add Package Form -->
+        <div id="add-package-form" class="form-container" style="display: none;">
+            <h3>Add New Package</h3>
+            <form action="/admin/add-package" method="POST" enctype="multipart/form-data">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Title</label>
+                        <input type="text" name="title" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select name="category" id="package-category-select" class="form-control">
+                            <option value="Trekking">Trekking</option>
+                            <option value="Biking">Biking</option>
+                            <option value="Tourism">Tourism</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Price (₹)</label>
+                        <input type="number" name="price" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Suitable For</label>
+                        <input type="text" name="suitable_for" class="form-control" placeholder="Age 21–60" />
+                    </div>
+                    <div class="form-group">
+                        <label>Reporting Dates</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="date" name="start_date" id="start_date" class="form-control"
+                                placeholder="Start Date" />
+                            <input type="date" name="end_date" id="end_date" class="form-control"
+                                placeholder="End Date" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Duration / Nights</label>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span id="duration_display">0 Days</span> /
+                            <input type="number" min="0" name="nights" id="nights_input" class="form-control"
+                                style="width: 80px;" value="0" />
+                        </div>
+                        <input type="hidden" name="duration" id="duration_input" />
+                    </div>
+                    <div class="form-group">
+                        <label>Difficulty</label>
+                        <select name="difficulty" class="form-control">
+                            <option value="Easy">Easy</option>
+                            <option value="Moderate">Moderate</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" name="location" class="form-control" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Inclusions</label>
+                        <div
+                            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;">
+                            <input type="text" name="inclusions_stay" class="form-control" placeholder="Stay">
+                            <input type="text" name="inclusions_food" class="form-control" placeholder="Food">
+                            <input type="text" name="inclusions_riding_experience" class="form-control"
+                                placeholder="Riding Experience">
+                            <input type="text" name="inclusions_fuel" class="form-control" placeholder="Fuel">
+                            <input type="text" name="inclusions_guide_support" class="form-control"
+                                placeholder="Guide & Support">
+                        </div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Image Upload</label>
+                        <input type="file" name="image" class="form-control" accept="image/*">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Description</label>
+                        <textarea name="description" class="form-control" rows="3"
+                            placeholder="Detailed description..."></textarea>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Add Package</button>
+                    <button type="button" class="btn-secondary" onclick="toggleAddForm()">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Duration</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="packages-table-body">
+                    <% packages.forEach(pkg=> { %>
+                        <tr class="package-row" data-category="<%= pkg.category %>">
+                            <td>
+                                <%= pkg.title %>
+                            </td>
+                            <td>
+                                <%= pkg.category %>
+                            </td>
+                            <td>₹<%= pkg.price %>
+                            </td>
+                            <td>
+                                <%= pkg.duration %>
+                            </td>
+                            <td>
+                                <a href="/admin/edit-package/<%= pkg.id %>" class="action-btn btn-edit"><i
+                                        class="fas fa-edit"></i></a>
+                                <a href="/admin/delete-package/<%= pkg.id %>" class="action-btn btn-delete"
+                                    onclick="return confirm('Are you sure?')"><i class="fas fa-trash"></i></a>
+                            </td>
+                        </tr>
+                        <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Bookings Section -->
+    <section id="bookings" class="section-content">
+        <header class="section-header">
+            <h1>Booking Management</h1>
+        </header>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>User</th>
+                        <th>Package</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% bookings.forEach(booking=> { %>
+                        <tr>
+                            <td>#<%= booking.id %>
+                            </td>
+                            <td>
+                                <%= booking.User ? booking.User.name : 'Unknown' %>
+                            </td>
+                            <td>
+                                <%= booking.Package ? booking.Package.title : 'Unknown' %>
+                            </td>
+                            <td>
+                                <%= new Date(booking.createdAt).toLocaleDateString() %>
+                            </td>
+                            <td>
+                                <span class="status-badge status-<%= booking.status.toLowerCase() %>">
+                                    <%= booking.status %>
+                                </span>
+                            </td>
+                        </tr>
+                        <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Users Section (Non-Membership Users Only) -->
+    <section id="users" class="section-content">
+        <header class="section-header">
+            <h1>User Management (Non-Membership Users)</h1>
+        </header>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Joined</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% const nonMemberUsers=users.filter(u=> !u.membership_expiry); %>
+                        <% if (nonMemberUsers.length> 0) { %>
+                            <% nonMemberUsers.forEach(user=> { %>
+                                <tr>
+                                    <td>
+                                        <%= user.name %>
+                                    </td>
+                                    <td>
+                                        <%= user.email %>
+                                    </td>
+                                    <td>
+                                        <%= user.phone %>
+                                    </td>
+                                    <td>
+                                        <%= new Date(user.createdAt).toLocaleDateString() %>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                                    <% } else { %>
+                                        <tr>
+                                            <td colspan="4" style="text-align:center;">No non-membership users found.
+                                            </td>
+                                        </tr>
+                                        <% } %>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Membership Users Section (Membership Users Only) -->
+    <section id="membership-users" class="section-content">
+        <header class="section-header">
+            <h1>Membership Users</h1>
+        </header>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Plan</th>
+                        <th>Expiry</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% const memberUsers=users.filter(u=> u.membership_expiry); %>
+                        <% if (memberUsers.length> 0) { %>
+                            <% memberUsers.forEach(user=> { %>
+                                <tr>
+                                    <td>
+                                        <%= user.name %>
+                                    </td>
+                                    <td>
+                                        <%= user.email %>
+                                    </td>
+                                    <td>
+                                        <%= user.phone %>
+                                    </td>
+                                    <td>
+                                        <%= user.membership_tier %>
+                                    </td>
+                                    <td>
+                                        <%= user.membership_tier==='Elite' ? 'Lifetime' : (user.membership_expiry ? new
+                                            Date(user.membership_expiry).toLocaleDateString() : 'N/A' ) %>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                                    <% } else { %>
+                                        <tr>
+                                            <td colspan="5" style="text-align:center;">No membership users found.</td>
+                                        </tr>
+                                        <% } %>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    </main>
+    </div>
+
+                    <script>
+        // Navigation Logic
+                        function showSection(sectionId, event, categoryFilter = null) {
+            if (event) event.preventDefault();
+
+            // Hide all sections
+            document.querySelectorAll('.section-content').forEach(sec => {
+                            sec.classList.remove('active');
+            });
+
+                        // Show target section
+                        document.getElementById(sectionId).classList.add('active');
+
+            // Update Nav Active State
+            document.querySelectorAll('.nav-link').forEach(link => {
+                            link.classList.remove('active');
+            });
+                        if (event) {
+                            event.currentTarget.classList.add('active');
+            }
+
+                        // Handle Category Filtering for Packages
+                        if (sectionId === 'packages') {
+                const title = document.getElementById('packages-title');
+                        const rows = document.querySelectorAll('.package-row');
+                        const select = document.getElementById('package-category-select');
+
+                        if (categoryFilter) {
+                            title.textContent = `${categoryFilter} Packages`;
+                    rows.forEach(row => {
+                        if (row.getAttribute('data-category') === categoryFilter) {
+                            row.style.display = '';
+                        } else {
+                            row.style.display = 'none';
+                        }
+                    });
+                        if (select) select.value = categoryFilter;
+                } else {
+                            title.textContent = 'All Packages';
+                    rows.forEach(row => row.style.display = '');
+                }
+            }
+
+                        // Close mobile menu if open
+                        document.getElementById('nav-menu').classList.remove('active');
+        }
+
+                        function toggleAddForm() {
+            const form = document.getElementById('add-package-form');
+                        form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        }
+
+                        function toggleMobileMenu() {
+                            document.getElementById('nav-menu').classList.toggle('active');
+        }
+
+
+    </script>
+
+    <script>
+            // Auto calculate and update duration when dates change for Add Package form
+            const startDateInput = document.getElementById('start_date');
+            const endDateInput = document.getElementById('end_date');
+            const durationDisplay = document.getElementById('duration_display');
+            const durationInput = document.getElementById('duration_input');
+
+            function updateDuration() {
+            const startDate = new Date(startDateInput.value);
+            const endDate = new Date(endDateInput.value);
+            if (startDateInput.value && endDateInput.value && endDate >= startDate) {
+                const diffTime = endDate.getTime() - startDate.getTime();
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1; // Include both start and end date
+            durationDisplay.textContent = diffDays + ' Days';
+            durationInput.value = diffDays + ' Days';
+            } else {
+                durationDisplay.textContent = '0 Days';
+            durationInput.value = '';
+            }
+        }
+
+            if (startDateInput && endDateInput) {
+                startDateInput.addEventListener('change', updateDuration);
+            endDateInput.addEventListener('change', updateDuration);
+        }
+
+            // Initialize duration on page load if dates are pre-filled
+            document.addEventListener('DOMContentLoaded', updateDuration);
+    </script>
+
+    <script id="chart-data" type="application/json">
+        {
+            "bookings": <%- JSON.stringify(bookings || []) %>,
+            "packages": <%- JSON.stringify(packages || []) %>
+        }
+    </script>
+
+    <script>
+            // Data for Charts
+            const chartData = JSON.parse(document.getElementById('chart-data').textContent);
+            const bookingsData = chartData.bookings;
+            const packagesData = chartData.packages;
+
+        // Initialize Charts
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                if (typeof Chart !== 'undefined') {
+                initCharts();
+                } else {
+                console.error('Chart.js is not loaded');
+                }
+            } catch (error) {
+                console.error('Error initializing charts:', error);
+            }
+        });
+
+            function initCharts() {
+            // Bookings Status Chart
+            const ctx1 = document.getElementById('bookingsChart').getContext('2d');
+            const confirmed = bookingsData.filter(b => b.status === 'Confirmed').length;
+            const pending = bookingsData.filter(b => b.status === 'Pending').length;
+
+            new Chart(ctx1, {
+                type: 'doughnut',
+            data: {
+                labels: ['Confirmed', 'Pending'],
+            datasets: [{
+                data: [confirmed, pending],
+            backgroundColor: ['#2ecc71', '#f1c40f'],
+            borderWidth: 0
+                    }]
+                },
+            options: {
+                responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {position: 'bottom' }
+                    }
+                }
+            });
+
+            // Package Categories Chart
+            const ctx2 = document.getElementById('categoriesChart').getContext('2d');
+            const trekking = packagesData.filter(p => p.category === 'Trekking').length;
+            const biking = packagesData.filter(p => p.category === 'Biking').length;
+            const tourism = packagesData.filter(p => p.category === 'Tourism').length;
+
+            new Chart(ctx2, {
+                type: 'bar',
+            data: {
+                labels: ['Trekking', 'Biking', 'Tourism'],
+            datasets: [{
+                label: 'Packages Count',
+            data: [trekking, biking, tourism],
+            backgroundColor: ['#3498db', '#e74c3c', '#9b59b6'],
+            borderRadius: 5
+                    }]
+                },
+            options: {
+                responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {beginAtZero: true }
+                    },
+            plugins: {
+                legend: {display: false }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

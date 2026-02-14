@@ -1,0 +1,154 @@
+<nav class="navbar" id="navbar">
+    <div class="container nav-container">
+        <a href="/" class="logo">
+            <img src="/images/logo.png" alt="We Trek India" class="logo-img">
+            <span class="logo-text">WE TREK INDIA</span>
+        </a>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="/#home" class="nav-link">Home</a></li>
+            <li><a href="/#trekking" class="nav-link">Trekking</a></li>
+            <li><a href="/#biking" class="nav-link">Biking</a></li>
+            <li><a href="/#tourism" class="nav-link">Tourism</a></li>
+            <li><a href="/#membership" class="nav-link">Membership</a></li>
+            <li><a href="/#contact" class="nav-link">Contact</a></li>
+            <% if (typeof user !=='undefined' && user) { %>
+                <li class="profile-dropdown-container">
+                    <div class="profile-dropdown">
+                        <button class="profile-btn">
+                            <% if (user.profile_picture) { %>
+                                <img src="/uploads/profiles/<%= user.profile_picture %>" alt="Profile"
+                                    class="profile-icon-img">
+                                <% } else { %>
+                                    <div class="profile-icon">
+                                        <%= user.name ? user.name.charAt(0).toUpperCase() : 'U' %>
+                                    </div>
+                                    <% } %>
+                        </button>
+                        <div class="dropdown-content">
+                            <div class="user-info">
+                                <strong>
+                                    <%= user.name %>
+                                </strong><br>
+                                <small>
+                                    <%= user.email %>
+                                </small>
+                            </div>
+                            <hr>
+                            <a href="/profile">My Profile</a>
+                            <a href="/logout/user">Logout</a>
+                        </div>
+                    </div>
+                </li>
+                <% } else { %>
+                    <li><a href="/login/user" class="btn btn-primary nav-login-btn">Login</a></li>
+                    <% } %>
+        </ul>
+    </div>
+</nav>
+
+<style>
+    /* Profile Dropdown Styles */
+    .profile-dropdown-container {
+        display: flex;
+        align-items: center;
+    }
+
+    .profile-dropdown {
+        position: relative;
+        display: inline-block;
+    }
+
+    .profile-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        display: flex;
+        align-items: center;
+    }
+
+    .profile-icon {
+        width: 40px;
+        height: 40px;
+        background-color: #FFC107;
+        color: #333;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1.2rem;
+        border: 2px solid #fff;
+    }
+
+    .profile-icon-img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #fff;
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        right: 0;
+        top: 100%;
+        background-color: #fff;
+        min-width: 200px;
+        box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+        border-radius: 8px;
+        overflow: hidden;
+        margin-top: 10px;
+    }
+
+    .dropdown-content.show {
+        display: block;
+    }
+
+    .dropdown-content a,
+    .dropdown-content .user-info {
+        color: black;
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+    }
+
+    .dropdown-content a:hover {
+        background-color: #f1f1f1;
+    }
+
+    .user-info {
+        background-color: #f9f9f9;
+        font-size: 0.9rem;
+        border-bottom: 1px solid #eee;
+    }
+</style>
+
+<script>
+    // Profile dropdown click toggle
+    document.addEventListener('DOMContentLoaded', () => {
+        const profileBtn = document.querySelector('.profile-btn');
+        const dropdown = document.querySelector('.dropdown-content');
+
+        if (profileBtn && dropdown) {
+            profileBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                dropdown.classList.toggle('show');
+            });
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('.profile-dropdown')) {
+                    dropdown.classList.remove('show');
+                }
+            });
+        }
+    });
+</script>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= user && user.name ? user.name + ' Report' : 'Report' %> - We Trek India Admin</title>
+    <link rel="stylesheet" href="/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .back-button-container {
+            text-align: right;
+            margin: 10px 20px;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        @media (max-width: 768px) {
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .report-actions {
+                align-self: flex-end;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <div class="nav-brand">We Trek Admin</div>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="/admin/dashboard" class="nav-link">Home</a></li>
+                <li><a href="/admin/dashboard#packages" class="nav-link">Trekking</a></li>
+                <li><a href="/admin/dashboard#packages" class="nav-link">Biking</a></li>
+                <li><a href="/admin/dashboard#packages" class="nav-link">Tourism</a></li>
+                <li><a href="/admin/dashboard#bookings" class="nav-link">Booking</a></li>
+                <li><a href="/admin/dashboard#users" class="nav-link">Users</a></li>
+                <li><a href="/admin/dashboard#membership-users" class="nav-link">Membership</a></li>
+                <li><a href="/admin/reports" class="nav-link active">Reports</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="/admin/logout" class="logout-btn" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="report-container report-view-page">
+
+                <!-- Report Header -->
+                <section class="section-content active">
+                    <header class="section-header">
+                        <h1><%= user && user.name ? user.name : 'N/A' %> Report</h1>
+                        <div class="report-actions">
+                            <a href="/admin/reports/<%= category || 'unknown' %>/<%= package && package.id ? package.id : 'unknown' %>/<%= booking && booking.id ? booking.id : 'unknown' %>/download" class="btn-primary" title="Download Report">
+                                <i class="fas fa-download"></i> Download DOCX
+                            </a>
+                        </div>
+                    </header>
+                </section>
+
+                <!-- Back Button -->
+                <div class="back-button-container">
+                    <button class="btn-secondary" onclick="window.history.back()">Back</button>
+                </div>
+
+                    <!-- User / Customer Details -->
+                    <div class="report-view-section">
+                        <h2>User / Customer Details</h2>
+                        <div class="report-view-content">
+                            <div class="report-view-row">
+                                <span class="report-view-label">Full Name</span>
+                                <span class="report-view-value"><%= user && user.name ? user.name : 'N/A' %></span>
+                            </div>
+                            <div class="report-view-row">
+                                <span class="report-view-label">Email</span>
+                                <span class="report-view-value"><%= user && user.email ? user.email : 'N/A' %></span>
+                            </div>
+                            <div class="report-view-row">
+                                <span class="report-view-label">Phone Number</span>
+                                <span class="report-view-value"><%= user && user.phone ? user.phone : 'N/A' %></span>
+                            </div>
+                            <div class="report-view-row">
+                                <span class="report-view-label">Age</span>
+                                <span class="report-view-value">N/A</span>
+                            </div>
+                            <div class="report-view-row">
+                                <span class="report-view-label">Gender</span>
+                                <span class="report-view-value">N/A</span>
+                            </div>
+                            <div class="report-view-row">
+                                <span class="report-view-label">Address</span>
+                                <span class="report-view-value">N/A</span>
+                            </div>
+                            <div class="report-view-row">
+                                <span class="report-view-label">User ID</span>
+                                <span class="report-view-value"><%= user && user.id ? user.id : 'N/A' %></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Booking Details -->
+                    <div class="report-view-section">
+                        <h2>Booking Details</h2>
+                        <div class="report-view-content">
+                            <div class="report-view-row">
+                                <span class="report-view-label">Booking ID / Reference Number</span>
+                                <span class="report-view-value"><%= booking && booking.id ? booking.id : 'N/A' %></span>
+                            </div>
+                            <div class="report-view-row">
+                                <span class="report-view-label">Package Name</span>
+                                <span class="report-view-value"><%= package && package.title ? package.title : 'N/A' %></span>
+                            </div>
+                            <div class="report-view-row">
+                                <span class="report-view-label">Package Category</span>
+                                <span class="report-view-value"><%= package && package.category ? package.category : 'N/A' %></span>
+                            </div>
+                            <div class="report-view-row">
+                                <span class="report-view-label">Package Price</span>
+                                <span class="report-view-value">₹<%= package && package.price && !isNaN(package.price) ? package.price.toLocaleString() : 'N/A' %></span>
+                            </div>
+                            <div class="report-view-row">
+                                <span class="report-view-label">Number of Persons / Seats Booked</span>
+                                <span class="report-view-value"><%= booking && booking.number_of_persons ? booking.number_of_persons : 1 %></span>
+                            </div>
+                            <div class="report-view-row">
+                                <span class="report-view-label">Booking Date & Time</span>
+                                <span class="report-view-value"><%= booking && booking.booking_date ? booking.booking_date : 'N/A' %></span>
+                            </div>
+                            <div class="report-view-row">
+                                <span class="report-view-label">Reporting Date (Trip Start Date)</span>
+                                <span class="report-view-value"><%= booking && booking.booking_date ? booking.booking_date : 'N/A' %></span>
+                            </div>
+                            <div class="report-view-row">
+                                <span class="report-view-label">Duration / Nights</span>
+                                <span class="report-view-value"><%= package && package.duration ? package.duration : 'N/A' %> / <%= package && package.nights ? package.nights : 'N/A' %></span>
+                            </div>
+                            <% if (package && package.category === 'Trekking') { %>
+                            <div class="report-view-row">
+                                <span class="report-view-label">Difficulty Level</span>
+                                <span class="report-view-value"><%= package && package.difficulty ? package.difficulty : 'N/A' %></span>
+                            </div>
+                            <% } %>
+                            <div class="report-view-row">
+                                <span class="report-view-label">Booking Status</span>
+                                <span class="report-view-value"><%= booking && booking.status ? booking.status : 'N/A' %></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Details -->
+                    <div class="report-view-section">
+                        <h2>Payment Details</h2>
+                        <div class="report-view-content">
+                            <div class="report-view-row">
+                                <span class="report-view-label">Payment ID / Transaction Number</span>
+                                <span class="report-view-value"><%= booking && booking.payment_id ? booking.payment_id : 'N/A' %></span>
+                            </div>
+                            <div class="report-view-row">
+                                <span class="report-view-label">Payment Status</span>
+                                <span class="report-view-value"><%= booking && booking.payment_status ? booking.payment_status : 'N/A' %></span>
+                            </div>
+                            <div class="report-view-row">
+                                <span class="report-view-label">Payment Method</span>
+                                <span class="report-view-value"><%= booking && booking.payment_method ? booking.payment_method : 'N/A' %></span>
+                            </div>
+                            <div class="report-view-row">
+                                <span class="report-view-label">Amount Paid</span>
+                                <span class="report-view-value">₹<%= booking && booking.amount_paid && !isNaN(booking.amount_paid) ? booking.amount_paid.toLocaleString() : 'N/A' %></span>
+                            </div>
+                            <div class="report-view-row">
+                                <span class="report-view-label">Taxes / Discounts</span>
+                                <span class="report-view-value">₹<%= booking && booking.taxes ? booking.taxes : 0 %> / ₹<%= booking && booking.discounts ? booking.discounts : 0 %></span>
+                            </div>
+                            <div class="report-view-row">
+                                <span class="report-view-label">Date of Payment</span>
+                                <span class="report-view-value"><%= booking && booking.createdAt ? booking.createdAt : 'N/A' %></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Travel / Package Specific Details -->
+                    <div class="report-view-section">
+                        <h2>Travel / Package Specific Details</h2>
+                        <div class="report-view-content">
+                            <div class="report-view-row">
+                                <span class="report-view-label">Package Location</span>
+                                <span class="report-view-value"><%= package && package.location ? package.location : 'N/A' %></span>
+                            </div>
+                            <div class="report-view-row">
+                                <span class="report-view-label">Inclusions</span>
+                                <span class="report-view-value"><%= package && package.inclusions ? JSON.stringify(package.inclusions) : 'N/A' %></span>
+                            </div>
+                            <div class="report-view-row">
+                                <span class="report-view-label">Special Requests</span>
+                                <span class="report-view-value"><%= booking && booking.special_requests ? booking.special_requests : 'N/A' %></span>
+                            </div>
+                            <div class="report-view-row">
+                                <span class="report-view-label">Booking Notes / Remarks</span>
+                                <span class="report-view-value"><%= booking && booking.booking_notes ? booking.booking_notes : 'N/A' %></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Report Metadata -->
+                    <div class="report-section">
+                        <h2>Report Metadata</h2>
+                        <div class="section-content">
+                            <div class="field-row">
+                                <span class="field-label">Report Generated On</span>
+                                <span class="field-value"><%= new Date().toISOString() %></span>
+                            </div>
+                            <div class="field-row">
+                                <span class="field-label">Generated By</span>
+                                <span class="field-value">Admin</span>
+                            </div>
+                            <div class="field-row">
+                                <span class="field-label">Total Number of Bookings</span>
+                                <span class="field-value"><%= totalBookings || 0 %></span>
+                            </div>
+                            <div class="field-row">
+                                <span class="field-label">Total Revenue Collected</span>
+                                <span class="field-value">₹<%= totalRevenue && !isNaN(totalRevenue) ? totalRevenue.toLocaleString() : '0' %></span>
+                            </div>
+                        </div>
+                    </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function toggleMobileMenu() {
+            document.getElementById('nav-menu').classList.toggle('active');
+        }
+    </script>
+</body>
+
+</html>
